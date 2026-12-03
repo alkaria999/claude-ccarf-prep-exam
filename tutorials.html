@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Guide | Claude CCAR-F Mock Exam Academy</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/tutorials.css">
+</head>
+<body data-page="tutorials">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="content-area tutorial-page">
+
+        <header class="tutorial-intro">
+          <span class="tutorial-pill"><i class="fas fa-graduation-cap" aria-hidden="true"></i> CCAR-F Architecture Study Guide</span>
+          <h2>Master the Five Exam Domains</h2>
+          <p>Concise architectural blueprints, high-yield comparison tables, distractor alerts, and interactive self-checks distilled from the official CCAR-F study guide.</p>
+          <div class="tutorial-intro-stats" id="tutorial-intro-stats">
+            <div><strong>5</strong><span>Core Domains</span></div>
+            <div><strong>30</strong><span>Task Statements</span></div>
+            <div><strong>6</strong><span>Production Scenarios</span></div>
+            <div><strong>72%</strong><span>Practice Benchmark</span></div>
+          </div>
+          <div class="tutorial-weight-wrap">
+            <div class="tutorial-weight-bar" id="weight-bar" role="img" aria-label="Exam domain weight distribution"></div>
+            <div class="tutorial-weight-legend" id="weight-legend"></div>
+          </div>
+        </header>
+
+        <section class="tutorial-source" aria-labelledby="tutorial-source-title">
+          <div class="tutorial-source-top">
+            <div>
+              <p class="tutorial-kicker"><i class="fas fa-compass" aria-hidden="true"></i> Exam Philosophy & Scenario Map</p>
+              <h3 id="tutorial-source-title">CCAR-F Exam Preparation Blueprint</h3>
+              <p class="tutorial-source-desc">Every exam question sits inside 4 of 6 production scenarios and tests one core principle: fix the actual root cause with the simplest reliable mechanism.</p>
+            </div>
+            <div class="tutorial-source-actions">
+              <a class="btn btn-primary btn-sm" href="exam.html?exam=11"><i class="fas fa-play" aria-hidden="true"></i> Start Exam 11: Sample Scenarios</a>
+              <a class="btn btn-secondary btn-sm" href="assets/documents/exam-preparation-tutorial.pdf" target="_blank" rel="noopener noreferrer"><i class="fas fa-download" aria-hidden="true"></i> Download Original Tutorial</a>
+            </div>
+          </div>
+          <div id="tutorial-blueprint-content" aria-live="polite">Loading study blueprint…</div>
+        </section>
+
+        <div class="tutorial-layout">
+          <aside class="tutorial-sidebar-sticky">
+            <nav class="tutorial-index card" id="tutorial-index" aria-label="Domain quick navigation"></nav>
+          </aside>
+          <div class="tutorial-lessons" id="tutorial-lessons"></div>
+        </div>
+
+        <noscript>Enable JavaScript to view the interactive study guide.</noscript>
+      </main>
+      <footer class="site-footer" id="app-footer"></footer>
+    </div>
+  </div>
+  <script type="module" src="assets/js/tutorials.js"></script>
+</body>
+</html>

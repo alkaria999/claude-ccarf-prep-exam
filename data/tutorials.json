@@ -1,0 +1,633 @@
+{
+  "meta": {
+    "title": "Claude Certified Architect Foundations (CCAR-F) Study Guide",
+    "passingScore": 720,
+    "scoreRange": "100-1000",
+    "coreDomains": 5,
+    "taskStatements": 30,
+    "productionScenarios": 6,
+    "goldenRules": [
+      {
+        "title": "Guarantees Beat Instructions",
+        "description": "Enforce hard rules (identity checks, refund limits, compliance) in deterministic code via hooks, prerequisite gates, and schemas—never rely solely on probabilistic prompts."
+      },
+      {
+        "title": "Fix Root Cause Proportionately",
+        "description": "Vague tool descriptions? Expand descriptions instead of building a routing classifier. Unclear escalations? Add explicit criteria with few-shot examples instead of a second ML model."
+      },
+      {
+        "title": "Context is a Scarce, Leaky Resource",
+        "description": "Progressive summarization erodes numbers and dates, and models lose details in the middle. Extract key facts into a persistent block, trim noisy tool outputs, and pass subagent context explicitly."
+      }
+    ],
+    "scenarios": [
+      {
+        "id": 1,
+        "name": "Customer Support Resolution Agent",
+        "summary": "Agent SDK support bot using get_customer, lookup_order, process_refund, and escalate_to_human. Target: 80%+ FCR with strict identity/refund guardrails.",
+        "domains": [
+          "D1",
+          "D2",
+          "D5"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "Code Generation with Claude Code",
+        "summary": "Engineering team rollout balancing shared repo settings (CLAUDE.md, .claude/commands/) vs. personal config (~/.claude/), plus Plan Mode vs. Direct Execution.",
+        "domains": [
+          "D3",
+          "D5"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Multi-Agent Research System",
+        "summary": "Hub-and-spoke coordinator delegating to isolated specialist subagents (search, analysis, synthesis) while preserving citations and handling partial timeouts.",
+        "domains": [
+          "D1",
+          "D2",
+          "D5"
+        ]
+      },
+      {
+        "id": 4,
+        "name": "Developer Productivity with Claude",
+        "summary": "Exploring unfamiliar legacy codebases efficiently using Grep/Glob entry points before Read, plus MCP server integrations.",
+        "domains": [
+          "D2",
+          "D3",
+          "D1"
+        ]
+      },
+      {
+        "id": 5,
+        "name": "Claude Code for CI/CD",
+        "summary": "Non-interactive PR reviews and test generation via claude -p, structured JSON output, and fresh-instance review passes to eliminate false positives.",
+        "domains": [
+          "D3",
+          "D4"
+        ]
+      },
+      {
+        "id": 6,
+        "name": "Structured Data Extraction",
+        "summary": "Converting unstructured invoices/contracts into validated JSON schemas with nullable fields, validation-retry loops, and confidence routing.",
+        "domains": [
+          "D4",
+          "D5"
+        ]
+      }
+    ]
+  },
+  "domains": [
+    {
+      "id": "D1",
+      "number": 1,
+      "title": "Agentic Architecture & Orchestration",
+      "weight": 27,
+      "tagline": "Agentic loops, hub-and-spoke multi-agent delegation, deterministic hooks, and session state.",
+      "tasks": [
+        {
+          "code": "1.1",
+          "title": "Design and Implement Agentic Loops",
+          "points": [
+            "Control the loop strictly via stop_reason: 'tool_use' executes the tool, appends the result to conversation history, and continues; 'end_turn' exits.",
+            "Never terminate loops by parsing natural language ('I'm done'), checking for text presence, or relying on arbitrary iteration caps."
+          ]
+        },
+        {
+          "code": "1.2",
+          "title": "Orchestrate Multi-Agent Systems (Coordinator–Subagent)",
+          "points": [
+            "Hub-and-spoke topology: all communication flows through the coordinator; subagents never communicate peer-to-peer.",
+            "Coordinator jobs: decompose tasks broadly, delegate dynamically, aggregate results, and re-delegate coverage gaps.",
+            "Narrow coordinator decomposition is a primary failure mode when subagents succeed individually yet the final report misses major topics."
+          ]
+        },
+        {
+          "code": "1.3",
+          "title": "Configure Subagent Invocation, Context Passing, and Spawning",
+          "points": [
+            "Coordinator's allowedTools must include 'Task' to spawn subagents; configure subagents via AgentDefinition.",
+            "Subagents have isolated context—explicitly inject required findings and structured metadata (source URLs, page numbers) into their prompt.",
+            "Emit multiple Task tool calls in a single coordinator response for parallel execution."
+          ]
+        },
+        {
+          "code": "1.4",
+          "title": "Multi-Step Workflows: Enforcement and Handoff Patterns",
+          "points": [
+            "Enforce mandatory ordering (e.g., verify identity before process_refund) via programmatic prerequisite gates, not prompt instructions.",
+            "Decompose multi-concern user messages into distinct items, investigate in parallel, and synthesize one unified reply.",
+            "Compile structured handoff summaries (customer ID, root cause, amount, recommended action) for human escalations."
+          ]
+        },
+        {
+          "code": "1.5",
+          "title": "Agent SDK Hooks: Interception and Normalization",
+          "points": [
+            "Tool-call interception hooks (before): inspect outgoing arguments and deterministically block policy violations (e.g., refunds > $500).",
+            "PostToolUse hooks (after): normalize heterogeneous tool outputs (Unix timestamps, ISO dates, status codes) before the model sees them."
+          ]
+        },
+        {
+          "code": "1.6",
+          "title": "Task Decomposition Strategies",
+          "points": [
+            "Prompt chaining (fixed sequential pipeline): best for predictable multi-aspect work like per-file review followed by a cross-file integration pass.",
+            "Dynamic adaptive decomposition: best for open-ended legacy codebase exploration where subtasks depend on prior discoveries."
+          ]
+        },
+        {
+          "code": "1.7",
+          "title": "Session State, Resumption, and Forking",
+          "points": [
+            "Use --resume <session-name> for multi-day investigations; explicitly list modified files so only stale files are re-analyzed.",
+            "Use fork_session to branch two divergent implementation approaches from a shared codebase analysis baseline.",
+            "If prior tool results are mostly stale, start a fresh session seeded with a structured summary."
+          ]
+        }
+      ],
+      "table": {
+        "headers": [
+          "Mechanism",
+          "Reliability",
+          "Best Use Case"
+        ],
+        "rows": [
+          [
+            "Prompt guidance ('Always do X first')",
+            "Probabilistic (non-zero failure)",
+            "Tone, style, soft ordering preferences"
+          ],
+          [
+            "Programmatic gates & hooks",
+            "Deterministic (100% enforced)",
+            "Identity verification, refund caps, compliance"
+          ],
+          [
+            "Multiple Task calls in 1 turn",
+            "Parallel execution",
+            "Independent research or multi-concern lookups"
+          ]
+        ]
+      },
+      "examTrap": "Choosing prompt wording, few-shot examples, or a routing classifier when guaranteed compliance or sequential ordering is required—always pick deterministic hooks or prerequisite gates.",
+      "quiz": {
+        "question": "A support agent skips identity verification in 12% of refund requests despite a prominent system prompt instruction. What is the best architectural fix?",
+        "options": [
+          "Add 4 few-shot examples demonstrating identity checks before refunds",
+          "Implement a programmatic prerequisite gate blocking process_refund until get_customer confirms verification",
+          "Deploy a secondary classifier model to score prompt compliance before execution"
+        ],
+        "correctIndex": 1,
+        "explanation": "Prompts and few-shot examples remain probabilistic. Financial compliance requires deterministic enforcement via a programmatic prerequisite gate."
+      }
+    },
+    {
+      "id": "D2",
+      "number": 2,
+      "title": "Tool Design & MCP Integration",
+      "weight": 18,
+      "tagline": "Unambiguous tool interfaces, structured MCP errors, scoped tool access, and built-in tools.",
+      "tasks": [
+        {
+          "code": "2.1",
+          "title": "Design Effective Tool Interfaces",
+          "points": [
+            "Tool descriptions drive selection: include purpose, input formats, examples, edge cases, and explicit boundaries ('use lookup_order instead for delivery queries').",
+            "First fix for tool misrouting is always expanding minimal descriptions—not adding few-shot examples or keyword routers.",
+            "Split overloaded tools into purpose-specific tools and audit system prompts for keyword traps that bias tool names."
+          ]
+        },
+        {
+          "code": "2.2",
+          "title": "Structured Error Responses for MCP Tools",
+          "points": [
+            "Return isError: true with errorCategory (transient, validation, business, permission), isRetryable boolean, and recovery guidance.",
+            "Distinguish access failures (retryable) from valid empty results (0 matches found).",
+            "Subagents handle transient retries locally and propagate unresolved failures upward with partial results and attempted queries."
+          ]
+        },
+        {
+          "code": "2.3",
+          "title": "Distribute Tools Across Agents and Configure tool_choice",
+          "points": [
+            "Keep toolsets small (4–5 well-defined tools outperform 18) and scoped to each subagent's role.",
+            "Provide narrow cross-role tools (e.g., verify_fact) for frequent simple checks (85%) while routing complex edge cases (15%) via coordinator.",
+            "tool_choice: 'auto' (optional), 'any' (must call a tool—ideal for unknown doc schemas), {'type':'tool','name':'...'} (force specific first step)."
+          ]
+        },
+        {
+          "code": "2.4",
+          "title": "Integrate MCP Servers into Claude Code and Agent Workflows",
+          "points": [
+            ".mcp.json in repo root shares team MCP servers via version control; ~/.claude.json is personal only.",
+            "Use environment variable expansion (${GITHUB_TOKEN}) in .mcp.json so secrets are never committed.",
+            "MCP tools execute actions; MCP resources expose content catalogs (schemas, issue lists) without wasting exploratory turns."
+          ]
+        },
+        {
+          "code": "2.5",
+          "title": "Built-In Tools: Read, Write, Edit, Bash, Grep, Glob",
+          "points": [
+            "Grep searches file CONTENTS (callers, error strings); Glob matches file PATHS/names (**/*.test.tsx).",
+            "Edit applies targeted replacements via unique anchor text (fallback to Read + Write if anchor isn't unique).",
+            "Explore incrementally: start with Grep/Glob for entry points, then Read specific files—never bulk-read everything upfront."
+          ]
+        }
+      ],
+      "table": {
+        "headers": [
+          "Error Category",
+          "Retryable?",
+          "Agent Recovery Behavior"
+        ],
+        "rows": [
+          [
+            "Transient (Timeout / 503)",
+            "Yes",
+            "Retry locally in subagent before escalating"
+          ],
+          [
+            "Validation (Bad ID format)",
+            "No (as-is)",
+            "Fix input parameters and re-invoke tool"
+          ],
+          [
+            "Business (Refund > $500)",
+            "No",
+            "Explain policy to user; offer human escalation"
+          ],
+          [
+            "Permission (Unauthorized)",
+            "No",
+            "Escalate or route to an authorized workflow"
+          ]
+        ]
+      },
+      "examTrap": "Over-engineering tool misrouting with an external routing classifier or few-shot prompt bloat when the root cause is simply thin, overlapping tool descriptions.",
+      "quiz": {
+        "question": "You need to find every file ending in .test.tsx across all nested directories in a repository. Which built-in tool should Claude use?",
+        "options": [
+          "Grep with pattern '*.test.tsx'",
+          "Glob with pattern '**/*.test.tsx'",
+          "Read across the src directory"
+        ],
+        "correctIndex": 1,
+        "explanation": "Glob matches file names and paths using wildcards (**/*.test.tsx), whereas Grep searches inside file contents."
+      }
+    },
+    {
+      "id": "D3",
+      "number": 3,
+      "title": "Claude Code Configuration & Workflows",
+      "weight": 20,
+      "tagline": "CLAUDE.md hierarchy, path-scoped rules, skills, Plan Mode, and non-interactive CI/CD.",
+      "tasks": [
+        {
+          "code": "3.1",
+          "title": "CLAUDE.md Hierarchy, Scoping, and Modular Organization",
+          "points": [
+            "User (~/.claude/CLAUDE.md, personal) → Project (.claude/CLAUDE.md or root, shared via Git) → Directory (subdir-scoped).",
+            "Use @import syntax or .claude/rules/ topic files to keep instructions modular; run /memory to verify active instruction files."
+          ]
+        },
+        {
+          "code": "3.2",
+          "title": "Custom Slash Commands and Skills",
+          "points": [
+            "Shared team slash commands live in .claude/commands/; personal commands live in ~/.claude/commands/.",
+            "Skills (.claude/skills/<name>/SKILL.md) load on demand and support YAML frontmatter: context: fork (isolated subagent), allowed-tools, and argument-hint."
+          ]
+        },
+        {
+          "code": "3.3",
+          "title": "Path-Specific Rules (Conditional Convention Loading)",
+          "points": [
+            "Add YAML frontmatter paths: ['**/*.test.tsx'] in .claude/rules/testing.md to load conventions automatically only when matching files are edited.",
+            "Beats directory-level CLAUDE.md files when target files (like tests) are scattered across many folders."
+          ]
+        },
+        {
+          "code": "3.4",
+          "title": "Plan Mode vs. Direct Execution",
+          "points": [
+            "Use Plan Mode for complex, multi-file, or architectural tasks (e.g., monolith-to-microservices) to map dependencies before editing.",
+            "Use Direct Execution for single-file, well-scoped fixes; use the Explore subagent to keep verbose discovery out of main context."
+          ]
+        },
+        {
+          "code": "3.5",
+          "title": "Iterative Refinement Techniques",
+          "points": [
+            "Provide 2–3 concrete input→output examples when prose instructions produce inconsistent transformations.",
+            "Use test-driven iteration, the interview pattern (have Claude ask clarifying questions first), and batch interacting fixes together."
+          ]
+        },
+        {
+          "code": "3.6",
+          "title": "Claude Code in CI/CD Pipelines",
+          "points": [
+            "Always pass -p (or --print) for non-interactive CI execution (flags like --batch or CLAUDE_HEADLESS do not exist).",
+            "Combine --output-format json and --json-schema for automated inline PR comments; include prior findings on re-runs to prevent duplicates."
+          ]
+        }
+      ],
+      "table": {
+        "headers": [
+          "Configuration Path",
+          "Scope",
+          "Shared via Git?"
+        ],
+        "rows": [
+          [
+            "~/.claude/CLAUDE.md or ~/.claude/commands/",
+            "User (all personal projects)",
+            "No (local only)"
+          ],
+          [
+            "CLAUDE.md / .claude/commands/ / .claude/skills/",
+            "Project repository",
+            "Yes (team-wide)"
+          ],
+          [
+            ".claude/rules/*.md with paths: ['glob']",
+            "Matching files anywhere in repo",
+            "Yes (conditional)"
+          ]
+        ]
+      },
+      "examTrap": "Putting team conventions in ~/.claude/ or inventing nonexistent CI flags like --batch or CLAUDE_HEADLESS instead of claude -p.",
+      "quiz": {
+        "question": "Test files (*.test.tsx) are co-located alongside source files across 30 folders. How should you ensure testing rules load automatically whenever any test file is edited?",
+        "options": [
+          "Create a .claude/rules/testing.md file with YAML frontmatter paths: ['**/*.test.tsx']",
+          "Place identical CLAUDE.md files inside every source folder",
+          "Create a /test-rules skill in .claude/skills/ and ask developers to invoke it"
+        ],
+        "correctIndex": 0,
+        "explanation": "Path-scoped rules in .claude/rules/ using glob frontmatter load automatically and deterministically across scattered directories without manual invocation."
+      }
+    },
+    {
+      "id": "D4",
+      "number": 4,
+      "title": "Prompt Engineering & Structured Output",
+      "weight": 20,
+      "tagline": "Explicit criteria, few-shot generalization, tool-enforced JSON schemas, retries, and batch economics.",
+      "tasks": [
+        {
+          "code": "4.1",
+          "title": "Explicit Criteria to Reduce False Positives",
+          "points": [
+            "Replace vague modifiers ('be conservative', 'only high confidence') with testable categorical criteria and code severity anchors.",
+            "High false positives erode developer trust across all categories; temporarily disable noisy categories while tuning criteria."
+          ]
+        },
+        {
+          "code": "4.2",
+          "title": "Few-Shot Prompting",
+          "points": [
+            "Include 2–4 worked input→output examples to teach edge cases, format consistency, and returning null when source data is missing."
+          ]
+        },
+        {
+          "code": "4.3",
+          "title": "Structured Output via Tool Use and JSON Schemas",
+          "points": [
+            "Define a tool whose input_schema matches your target JSON structure—eliminates JSON syntax errors (though semantic errors still require validation).",
+            "Make fields nullable/optional when source documents may omit them; required fields force the model to hallucinate values.",
+            "Include 'unclear' and 'other' (with a free-text detail field) in enums to prevent forced misclassification."
+          ]
+        },
+        {
+          "code": "4.4",
+          "title": "Validation, Retry, and Feedback Loops",
+          "points": [
+            "On validation failure, retry by sending the original source, failed JSON output, and specific validation errors.",
+            "Retries fix structural/format errors but are futile when required data is absent from the source document.",
+            "Include self-audit fields like calculated_total vs. stated_total and conflict_detected booleans."
+          ]
+        },
+        {
+          "code": "4.5",
+          "title": "Batch Processing Strategies",
+          "points": [
+            "Message Batches API: 50% cost reduction, up to 24h turnaround, no latency SLA, and no multi-turn tool calling.",
+            "Use custom_id to correlate responses and resubmit only failed items; submit every 4–6 hours to guarantee a 30-hour SLA."
+          ]
+        },
+        {
+          "code": "4.6",
+          "title": "Multi-Instance and Multi-Pass Review Architectures",
+          "points": [
+            "Always review generated code in a fresh, independent session—self-review is biased by prior reasoning context.",
+            "Split large PR reviews (e.g., 14 files) into per-file passes plus one cross-file integration pass to prevent attention dilution."
+          ]
+        }
+      ],
+      "table": {
+        "headers": [
+          "API Mode",
+          "Cost & Turnaround",
+          "Use When"
+        ],
+        "rows": [
+          [
+            "Synchronous Messages API",
+            "Standard price · Real-time",
+            "Blocking pre-merge PR checks or live user chat"
+          ],
+          [
+            "Message Batches API",
+            "50% cheaper · ≤24h (no SLA)",
+            "Overnight tech-debt reports, weekly audits, bulk backfills"
+          ]
+        ]
+      },
+      "examTrap": "Marking every JSON schema field as required when source documents can be incomplete—this directly forces Claude to fabricate missing data.",
+      "quiz": {
+        "question": "A pipeline extracts invoice numbers into a JSON schema where invoice_number is required and non-nullable. When scanned receipts lack an invoice number, Claude invents plausible IDs. What is the root-cause fix?",
+        "options": [
+          "Add retry loops with validation error feedback",
+          "Make invoice_number nullable in the schema and add a few-shot example returning null when absent",
+          "Switch to the Message Batches API with extended thinking"
+        ],
+        "correctIndex": 1,
+        "explanation": "A non-nullable required field forces fabrication to satisfy the schema. Making the field nullable and showing a null few-shot example eliminates hallucination."
+      }
+    },
+    {
+      "id": "D5",
+      "number": 5,
+      "title": "Context Management & Reliability",
+      "weight": 15,
+      "tagline": "Preventing summarization loss, calibrated escalation, structured error propagation, and provenance.",
+      "tasks": [
+        {
+          "code": "5.1",
+          "title": "Preserve Critical Information Across Long Interactions",
+          "points": [
+            "Progressive summarization erodes exact numbers, dates, and order IDs; maintain a persistent structured 'case facts' block outside history.",
+            "Counteract 'lost in the middle' by placing key summaries at the top with clear section headers, and trim verbose tool payloads early."
+          ]
+        },
+        {
+          "code": "5.2",
+          "title": "Escalation and Ambiguity Resolution",
+          "points": [
+            "Escalate immediately when a user explicitly asks for a human, policy is silent/ambiguous, or progress stalls.",
+            "Never escalate based on negative sentiment scores or model self-reported confidence; ask clarifying identifiers when multiple customer records match."
+          ]
+        },
+        {
+          "code": "5.3",
+          "title": "Error Propagation Across Multi-Agent Systems",
+          "points": [
+            "Return structured error context (failure type, attempted query, partial results, alternatives) to the coordinator rather than generic errors or silent empty results.",
+            "Annotate synthesis outputs to distinguish verified findings from topic gaps caused by unavailable sources."
+          ]
+        },
+        {
+          "code": "5.4",
+          "title": "Context Management in Large Codebase Exploration",
+          "points": [
+            "When Claude falls back to generic guesses instead of discovered code, context is degraded: write findings to scratchpad files, use /compact, or delegate noisy searches to subagents.",
+            "Export structured state manifests so interrupted multi-agent workflows resume without restarting from scratch."
+          ]
+        },
+        {
+          "code": "5.5",
+          "title": "Human Review Workflows and Confidence Calibration",
+          "points": [
+            "Validate accuracy segmented by document type and field—high aggregate accuracy (97%) often hides low accuracy (60%) on specific fields.",
+            "Route low-confidence or conflicting extractions to humans, and run stratified random sampling on high-confidence outputs to catch silent drift."
+          ]
+        },
+        {
+          "code": "5.6",
+          "title": "Information Provenance and Uncertainty in Multi-Source Synthesis",
+          "points": [
+            "Require claim-source mappings (claim + URL/doc + excerpt) and publication dates so temporal differences (2021 vs. 2024) aren't misread as contradictions.",
+            "Annotate genuine conflicts between credible sources side-by-side rather than arbitrarily picking one."
+          ]
+        }
+      ],
+      "table": {
+        "headers": [
+          "Escalation Trigger",
+          "Reliable?",
+          "Required Action"
+        ],
+        "rows": [
+          [
+            "User explicitly requests a human",
+            "Yes",
+            "Escalate immediately with structured handoff summary"
+          ],
+          [
+            "Policy gap / exception needed",
+            "Yes",
+            "Escalate; never invent company policy"
+          ],
+          [
+            "Angry sentiment / low self-confidence",
+            "No",
+            "Do not rely on sentiment or raw LLM confidence; use explicit rules"
+          ]
+        ]
+      },
+      "examTrap": "Using raw LLM self-reported confidence scores or customer sentiment scores to trigger human escalation instead of explicit policy criteria + few-shot examples.",
+      "quiz": {
+        "question": "During a multi-agent research run, the web-search subagent times out after collecting 4 of 7 queries. How should it report back to the coordinator?",
+        "options": [
+          "Return an empty array with status 'success' so synthesis finishes cleanly",
+          "Throw an unhandled exception to terminate the entire multi-agent workflow",
+          "Return structured error context with the timeout details, attempted queries, and the 4 partial results"
+        ],
+        "correctIndex": 2,
+        "explanation": "Structured error context lets the coordinator retry the remaining 3 queries, try an alternate source, or proceed with annotated coverage gaps."
+      }
+    }
+  ],
+  "cheatSheet": [
+    {
+      "topic": "stop_reason",
+      "fact": "'tool_use' = run tool & loop; 'end_turn' = exit. Never parse text or rely on iteration caps."
+    },
+    {
+      "topic": "Subagents",
+      "fact": "Isolated memory—pass context explicitly; coordinator needs 'Task' in allowedTools; parallel = multiple Task calls in 1 turn."
+    },
+    {
+      "topic": "Enforcement",
+      "fact": "Mandatory rules → programmatic hooks/gates (deterministic); style/preferences → prompts (probabilistic)."
+    },
+    {
+      "topic": "Hooks",
+      "fact": "PostToolUse = normalize tool outputs after; interception = block policy violations before (e.g., refunds > $500)."
+    },
+    {
+      "topic": "Tool Selection",
+      "fact": "Driven by descriptions; 4–5 focused tools beat 18; first fix for misrouting = expand tool descriptions."
+    },
+    {
+      "topic": "tool_choice",
+      "fact": "'auto' = optional; 'any' = must call a tool; {'type':'tool','name':...} = force specific first step."
+    },
+    {
+      "topic": "MCP Errors",
+      "fact": "Categories: transient, validation, business, permission; include errorCategory + isRetryable; empty result ≠ error."
+    },
+    {
+      "topic": "MCP Scoping",
+      "fact": ".mcp.json = shared in Git; ~/.claude.json = personal; secrets via ${ENV_VAR}; resources = catalogs, tools = actions."
+    },
+    {
+      "topic": "Built-In Tools",
+      "fact": "Grep = file CONTENTS; Glob = file PATHS/names; Edit needs unique anchor text (fallback Read + Write)."
+    },
+    {
+      "topic": "CLAUDE.md",
+      "fact": "User (~/.claude/) · Project (repo) · Directory; @import for modularity; /memory to inspect loaded files."
+    },
+    {
+      "topic": "Commands & Skills",
+      "fact": ".claude/commands/ = team; ~/.claude/commands/ = personal; skill frontmatter: context: fork, allowed-tools, argument-hint."
+    },
+    {
+      "topic": "Path Rules",
+      "fact": ".claude/rules/*.md with YAML paths: ['glob'] loads conditionally only when matching files are edited."
+    },
+    {
+      "topic": "Plan Mode",
+      "fact": "Multi-file / architectural / ambiguous scope → Plan Mode; single well-scoped bug fix → Direct Execution."
+    },
+    {
+      "topic": "CI/CD Flags",
+      "fact": "-p / --print = non-interactive; --output-format json + --json-schema = structured PR review output."
+    },
+    {
+      "topic": "Schemas & Retries",
+      "fact": "Tool use prevents syntax errors, not semantic errors; nullable fields prevent hallucination; retries fail if source lacks data."
+    },
+    {
+      "topic": "Batches API",
+      "fact": "50% cheaper, ≤24h window, NO latency SLA, no multi-turn tool use; custom_id enables partial retries."
+    },
+    {
+      "topic": "Code Review",
+      "fact": "Fresh independent session > self-review; large PRs → per-file passes + cross-file integration pass."
+    },
+    {
+      "topic": "Context & Escalation",
+      "fact": "Persistent 'case facts' block survives summarization; escalate on human request or policy gap—not sentiment/confidence."
+    },
+    {
+      "topic": "Provenance",
+      "fact": "Preserve claim-source mappings + dates (2021 vs 2024 = trend, not conflict); annotate genuine source conflicts."
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude CCAR-F Mock Exam Academy | Master Anthropic Claude Certified Architect – Foundations</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <meta property="og:image" content="https://bolt.new/static/og_default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+</head>
+<body data-page="landing">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="content-area">
+        <section class="hero-banner">
+          <div class="hero-eyebrow"><i class="fas fa-microchip"></i> Independent Certification Readiness Platform</div>
+          <h1 class="hero-title">Master Anthropic Claude Certified Architect &ndash; Foundations</h1>
+          <p class="hero-subtitle">
+            Master all five Claude architecture domains, then test your decision-making across 11 full-length, timed mock exams—including the 6-scenario Official Sample Scenarios set.
+          </p>
+          <div class="hero-cta-group">
+            <a href="tutorials.html" class="btn btn-cyan btn-lg"><i class="fas fa-book-open"></i> Open the Learning Guide</a>
+            <a href="exams.html" class="btn btn-secondary btn-lg"><i class="fas fa-layer-group"></i> Browse Mock Exams</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="hero-metric-item"><span class="hero-metric-val">11</span><span class="hero-metric-lbl">Full Mock Exams</span></div>
+            <div class="hero-metric-item"><span class="hero-metric-val">660</span><span class="hero-metric-lbl">Practice Questions</span></div>
+            <div class="hero-metric-item"><span class="hero-metric-val">120m</span><span class="hero-metric-lbl">Time Per Exam</span></div>
+            <div class="hero-metric-item"><span class="hero-metric-val">60</span><span class="hero-metric-lbl">Questions Per Set</span></div>
+            <div class="hero-metric-item"><span class="hero-metric-val">72%</span><span class="hero-metric-lbl">Practice Benchmark</span></div>
+          </div>
+        </section>
+
+        <div class="disclaimer-box">
+          <i class="fas fa-info-circle"></i>
+          <div>
+            <strong>Independent Practice Platform Notice:</strong> Claude CCAR-F Mock Exam Academy is an independent study and self-assessment portal. It is not affiliated with, endorsed by, or sponsored by Anthropic, PBC. The 72% target is an internal readiness benchmark, not an official Anthropic passing score.
+          </div>
+        </div>
+
+        <section style="margin-bottom:2.5rem;">
+          <h2 style="font-size:1.45rem;margin-bottom:0.4rem;">Five Examination Domains</h2>
+          <p style="color:var(--text-secondary);margin-bottom:1.25rem;">Know what to study, then read the source chapter for each domain.</p>
+          <div class="grid-3" id="landing-domains-grid"></div>
+        </section>
+
+        <section style="margin-bottom:2.5rem;">
+          <h2 style="font-size:1.45rem;margin-bottom:1.25rem;">Platform Engineering &amp; Exam Capabilities</h2>
+          <div class="grid-4">
+            <div class="card">
+              <i class="fas fa-stopwatch" style="font-size:1.5rem;color:var(--indigo-500);margin-bottom:0.75rem;"></i>
+              <h3 style="font-size:1rem;margin-bottom:0.35rem;">Persistent 120-Min Timer</h3>
+              <p style="font-size:0.85rem;color:var(--text-secondary);">Survives page refreshes via LocalStorage/SessionStorage with 15-minute and 5-minute alerts and auto-submission.</p>
+            </div>
+            <div class="card">
+              <i class="fas fa-check-double" style="font-size:1.5rem;color:var(--cyan-500);margin-bottom:0.75rem;"></i>
+              <h3 style="font-size:1rem;margin-bottom:0.35rem;">Strict All-or-Nothing Scoring</h3>
+              <p style="font-size:0.85rem;color:var(--text-secondary);">Enforces exact multi-select constraints and awards credit only when all required answers match.</p>
+            </div>
+            <div class="card">
+              <i class="fas fa-file-medical-alt" style="font-size:1.5rem;color:var(--indigo-500);margin-bottom:0.75rem;"></i>
+              <h3 style="font-size:1rem;margin-bottom:0.35rem;">Answer Rationales</h3>
+              <p style="font-size:0.85rem;color:var(--text-secondary);">Review why the correct answers work and where the other choices fall short.</p>
+            </div>
+            <div class="card">
+              <i class="fas fa-graduation-cap" style="font-size:1.5rem;color:var(--cyan-500);margin-bottom:0.75rem;" aria-hidden="true"></i>
+              <h3 style="font-size:1rem;margin-bottom:0.35rem;"><a href="tutorials.html">Quick Topic Tutorials</a></h3>
+              <p style="font-size:0.85rem;color:var(--text-secondary);">Review the essentials in each exam domain, then try matching practice questions.</p>
+            </div>
+          </div>
+        </section>
+
+        <section style="margin-bottom:2.5rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
+            <h2 style="font-size:1.45rem;">11 Mock Exams</h2>
+            <a href="exams.html" class="btn btn-primary btn-sm">Filter &amp; Launch Exams</a>
+          </div>
+          <div class="grid-2" id="landing-exams-preview"></div>
+        </section>
+
+        <section style="margin-bottom:2rem;">
+          <h2 style="font-size:1.45rem;margin-bottom:1rem;">Frequently Asked Questions</h2>
+          <div class="faq-item">
+            <button type="button" class="faq-question">How are multiple-response questions scored? <i class="fas fa-chevron-down"></i></button>
+            <div class="faq-answer">Multiple-response questions specify the exact number of required options (e.g., Select two). The engine prevents selecting extra options and awards 1 point only when every required option is selected accurately (no partial credit).</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question">What happens if I accidentally refresh my browser during an exam? <i class="fas fa-chevron-down"></i></button>
+            <div class="faq-answer">Your selected answers, visited status, marked-for-review flags, question order, and remaining countdown seconds are automatically persisted in browser storage and restored seamlessly upon reload.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question">Where is my progress stored? <i class="fas fa-chevron-down"></i></button>
+            <div class="faq-answer">Progress is saved in this browser and does not sync across devices. Clearing this site’s browser data removes your saved progress.</div>
+          </div>
+        </section>
+      </main>
+      <footer class="site-footer" id="app-footer"></footer>
+    </div>
+  </div>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

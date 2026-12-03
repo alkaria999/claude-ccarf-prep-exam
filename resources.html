@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Resources | Claude CCAR-F Mock Exam Academy</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="resources">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="content-area">
+        <div class="card" style="margin-bottom:1.5rem;">
+          <h2 style="font-size:1.35rem;margin-bottom:0.5rem;">Personalized Weak-Area Study Diagnostics</h2>
+          <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:1rem;">Domains below the 72% practice target are flagged for focused review.</p>
+          <div id="weak-area-recommendations"></div>
+        </div>
+
+        <h2 style="font-size:1.3rem;margin-bottom:1rem;">Official Documentation &amp; Reference Links</h2>
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge badge-indigo">Core Platform</span>
+            <h3 style="margin-top:0.5rem;">Claude API &amp; Messages Reference</h3>
+            <p style="font-size:0.88rem;color:var(--text-secondary);margin:0.5rem 0 1rem;">System prompts, tool use (`tool_choice`), structured JSON outputs, extended thinking, and prompt caching breakpoints.</p>
+            <a href="https://docs.anthropic.com/en/docs/welcome" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Claude Docs <i class="fas fa-external-link-alt"></i></a>
+          </div>
+          <div class="card">
+            <span class="badge badge-cyan">Protocols</span>
+            <h3 style="margin-top:0.5rem;">Model Context Protocol (MCP)</h3>
+            <p style="font-size:0.88rem;color:var(--text-secondary);margin:0.5rem 0 1rem;">MCP server architecture, stdio and Streamable HTTP transports, tools, resources, prompts, and capability negotiation.</p>
+            <a href="https://modelcontextprotocol.io/introduction" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open MCP Docs <i class="fas fa-external-link-alt"></i></a>
+          </div>
+          <div class="card">
+            <span class="badge badge-indigo">Developer Tooling</span>
+            <h3 style="margin-top:0.5rem;">Claude Code Documentation</h3>
+            <p style="font-size:0.88rem;color:var(--text-secondary);margin:0.5rem 0 1rem;">CLAUDE.md hierarchy, custom slash commands, lifecycle hooks, permission rules, and non-interactive CI/CD workflows.</p>
+            <a href="https://docs.anthropic.com/en/docs/claude-code/overview" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Claude Code Docs <i class="fas fa-external-link-alt"></i></a>
+          </div>
+          <div class="card">
+            <span class="badge badge-cyan">Agent Engineering</span>
+            <h3 style="margin-top:0.5rem;">Claude Agent SDK &amp; Anthropic Academy</h3>
+            <p style="font-size:0.88rem;color:var(--text-secondary);margin:0.5rem 0 1rem;">Multi-agent orchestration loops, subagent delegation, context compaction, and official Anthropic training pathways.</p>
+            <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+              <a href="https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/sdk" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Agent SDK Docs <i class="fas fa-external-link-alt"></i></a>
+              <a href="https://www.anthropic.com/learn" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Anthropic Learn <i class="fas fa-external-link-alt"></i></a>
+            </div>
+          </div>
+        </div>
+      </main>
+      <footer class="site-footer" id="app-footer"></footer>
+    </div>
+  </div>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics Dashboard | Claude CCAR-F Mock Exam Academy</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+</head>
+<body data-page="dashboard">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="content-area">
+        <div style="margin-bottom:1.5rem;">
+          <h2 id="dash-welcome-name" style="font-size:1.6rem;">Welcome back</h2>
+          <p style="color:var(--text-secondary);">Track your CCAR-F readiness across all 10 mock exams and 5 architectural domains.</p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:1.5rem;">
+          <div class="card" id="continue-exam-card"></div>
+          <div class="card" id="recommended-exam-card"></div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-header"><span>Exams Completed</span><span class="kpi-icon badge-indigo"><i class="fas fa-check-double"></i></span></div>
+            <div class="kpi-value" id="kpi-completed">0 / 10</div>
+            <div class="kpi-sub" id="kpi-completed-sub">0 total attempt(s)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-header"><span>Average Score</span><span class="kpi-icon badge-cyan"><i class="fas fa-chart-line"></i></span></div>
+            <div class="kpi-value" id="kpi-avg-score">0.0%</div>
+            <div class="kpi-sub">Benchmark target: 72%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-header"><span>Highest Score</span><span class="kpi-icon badge-success"><i class="fas fa-trophy"></i></span></div>
+            <div class="kpi-value" id="kpi-high-score">0.0%</div>
+            <div class="kpi-sub">Personal best across sets</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-header"><span>Correct / Incorrect</span><span class="kpi-icon badge-neutral"><i class="fas fa-balance-scale"></i></span></div>
+            <div class="kpi-value"><span id="kpi-correct" style="color:var(--success-text);">0</span> / <span id="kpi-incorrect" style="color:var(--danger-text);">0</span></div>
+            <div class="kpi-sub">Cumulative answers</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-header"><span>Library Completion</span><span class="kpi-icon badge-indigo"><i class="fas fa-tasks"></i></span></div>
+            <div class="kpi-value" id="kpi-completion-pct">0%</div>
+            <div class="progress-track" style="margin-top:0.35rem;"><div class="progress-fill" id="overall-progress-fill" style="width:0%;"></div></div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:1.75rem;">
+          <div class="card">
+            <h3 style="font-size:1.05rem;margin-bottom:1rem;">Best Score by Examination Set</h3>
+            <div class="chart-box"><canvas id="examCompletionChart"></canvas></div>
+            <div id="chart1-fallback"></div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:1.05rem;margin-bottom:1rem;">Domain-Wise Accuracy Breakdown</h3>
+            <div class="chart-box"><canvas id="domainPerformanceChart"></canvas></div>
+            <div id="chart2-fallback"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1.1rem;margin-bottom:1rem;">Recent Examination History</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Examination</th>
+                  <th>Completed</th>
+                  <th>Score</th>
+                  <th>Benchmark Status</th>
+                  <th>Report</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+      <footer class="site-footer" id="app-footer"></footer>
+    </div>
+  </div>
+  <script type="module" src="assets/js/dashboard.js"></script>
+</body>
+</html>

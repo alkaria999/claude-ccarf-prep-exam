@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>600-Question Bank & Review | Claude CCAR-F Mock Exam Academy</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/exam.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="review">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="content-area">
+        <div class="card" style="margin-bottom:1.5rem;">
+          <h2 style="font-size:1.35rem;margin-bottom:0.25rem;">600-Question Architectural Study Bank</h2>
+          <p id="bank-loading-status" style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:1.15rem;">Loading question sets...</p>
+          <div class="grid-3" style="margin-bottom:0.85rem;">
+            <input type="search" id="search-keyword" class="input" placeholder="Search keyword, MCP, tool_use, caching, ID...">
+            <select id="filter-domain" class="select"><option value="">All Five Domains</option></select>
+            <select id="filter-difficulty" class="select">
+              <option value="">All Difficulties</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+          <div class="grid-2">
+            <select id="filter-exam" class="select"><option value="">All mock exams</option></select>
+            <select id="filter-mode" class="select">
+              <option value="all">All Questions</option>
+              <option value="bookmarked">Bookmarked Questions Only</option>
+              <option value="incorrect">Previously Missed Questions Only</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-bottom:0.85rem;font-weight:600;font-size:0.9rem;" id="filtered-count-label"></div>
+        <div id="review-explorer-list"></div>
+        <div id="review-pagination"></div>
+      </main>
+      <footer class="site-footer" id="app-footer"></footer>
+    </div>
+  </div>
+  <script type="module" src="assets/js/review.js"></script>
+</body>
+</html>

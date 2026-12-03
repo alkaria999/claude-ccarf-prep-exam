@@ -1,0 +1,2311 @@
+[
+  {
+    "id": "CCARF-061",
+    "examId": 2,
+    "domain": "Agentic Architecture & Orchestration",
+    "difficulty": "Easy",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.1, Easy tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which orchestration topology should the architect implement using the Claude Agent SDK?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Deploy a single monolithic prompt with all 45 enterprise tools loaded simultaneously and no subagent boundaries."
+      },
+      {
+        "id": "B",
+        "text": "Implement a coordinator agent that delegates bounded tasks to specialized subagents with scoped toolsets and structured handoff contracts."
+      },
+      {
+        "id": "C",
+        "text": "Chain 12 sequential stateless completions passing raw unparsed conversation logs between every step."
+      },
+      {
+        "id": "D",
+        "text": "Disable tool execution loops and rely exclusively on temperature=1.0 sampling to resolve multi-step dependencies."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Bounded subagents with scoped toolsets prevent context pollution, reduce tool-selection confusion, and isolate failures in complex workflows.",
+    "optionExplanations": {
+      "A": "Loading 45 tools into a single context degrades tool selection accuracy and inflates token latency.",
+      "B": "Correct. Specialized subagents keep context windows focused and enforce clear responsibility boundaries.",
+      "C": "Passing raw unparsed logs compounds noise and risks hitting context limits.",
+      "D": "Higher temperature increases variance rather than resolving deterministic orchestration steps."
+    },
+    "takeaway": "Use coordinator-subagent decomposition with scoped toolsets when workflows span distinct operational responsibilities."
+  },
+  {
+    "id": "CCARF-062",
+    "examId": 2,
+    "domain": "Agentic Architecture & Orchestration",
+    "difficulty": "Easy",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.2, Easy tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO architectural controls prevent infinite tool-call loops and runaway token spend in production? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Configure explicit max_turns / step budgets on the agent execution loop with graceful escalation handlers."
+      },
+      {
+        "id": "B",
+        "text": "Set temperature to 0.95 so the model varies its tool arguments on every retry."
+      },
+      {
+        "id": "C",
+        "text": "Implement idempotency keys and duplicate tool-call detection in the harness before executing external mutations."
+      },
+      {
+        "id": "D",
+        "text": "Remove error messages from tool_result blocks so the model does not attempt retries."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "Hard turn limits cap worst-case execution cost, while duplicate call detection and idempotency keys stop repetitive loop cycles safely.",
+    "optionExplanations": {
+      "A": "Correct. Explicit step/turn ceilings guarantee bounded execution.",
+      "B": "High temperature introduces unpredictable tool arguments rather than loop termination.",
+      "C": "Correct. Detecting repeated identical tool calls breaks deterministic loops.",
+      "D": "Hiding error diagnostics prevents legitimate self-correction on transient issues."
+    },
+    "takeaway": "Always pair agentic loops with explicit turn ceilings and harness-level duplicate call guards."
+  },
+  {
+    "id": "CCARF-063",
+    "examId": 2,
+    "domain": "Agentic Architecture & Orchestration",
+    "difficulty": "Easy",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.3, Easy tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which orchestration topology should the architect implement using the Claude Agent SDK?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Deploy a single monolithic prompt with all 45 enterprise tools loaded simultaneously and no subagent boundaries."
+      },
+      {
+        "id": "B",
+        "text": "Implement a coordinator agent that delegates bounded tasks to specialized subagents with scoped toolsets and structured handoff contracts."
+      },
+      {
+        "id": "C",
+        "text": "Chain 12 sequential stateless completions passing raw unparsed conversation logs between every step."
+      },
+      {
+        "id": "D",
+        "text": "Disable tool execution loops and rely exclusively on temperature=1.0 sampling to resolve multi-step dependencies."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Bounded subagents with scoped toolsets prevent context pollution, reduce tool-selection confusion, and isolate failures in complex workflows.",
+    "optionExplanations": {
+      "A": "Loading 45 tools into a single context degrades tool selection accuracy and inflates token latency.",
+      "B": "Correct. Specialized subagents keep context windows focused and enforce clear responsibility boundaries.",
+      "C": "Passing raw unparsed logs compounds noise and risks hitting context limits.",
+      "D": "Higher temperature increases variance rather than resolving deterministic orchestration steps."
+    },
+    "takeaway": "Use coordinator-subagent decomposition with scoped toolsets when workflows span distinct operational responsibilities."
+  },
+  {
+    "id": "CCARF-064",
+    "examId": 2,
+    "domain": "Agentic Architecture & Orchestration",
+    "difficulty": "Easy",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.4, Easy tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO architectural controls prevent infinite tool-call loops and runaway token spend in production? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Configure explicit max_turns / step budgets on the agent execution loop with graceful escalation handlers."
+      },
+      {
+        "id": "B",
+        "text": "Set temperature to 0.95 so the model varies its tool arguments on every retry."
+      },
+      {
+        "id": "C",
+        "text": "Implement idempotency keys and duplicate tool-call detection in the harness before executing external mutations."
+      },
+      {
+        "id": "D",
+        "text": "Remove error messages from tool_result blocks so the model does not attempt retries."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "Hard turn limits cap worst-case execution cost, while duplicate call detection and idempotency keys stop repetitive loop cycles safely.",
+    "optionExplanations": {
+      "A": "Correct. Explicit step/turn ceilings guarantee bounded execution.",
+      "B": "High temperature introduces unpredictable tool arguments rather than loop termination.",
+      "C": "Correct. Detecting repeated identical tool calls breaks deterministic loops.",
+      "D": "Hiding error diagnostics prevents legitimate self-correction on transient issues."
+    },
+    "takeaway": "Always pair agentic loops with explicit turn ceilings and harness-level duplicate call guards."
+  },
+  {
+    "id": "CCARF-065",
+    "examId": 2,
+    "domain": "Agentic Architecture & Orchestration",
+    "difficulty": "Easy",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.5, Easy tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which orchestration topology should the architect implement using the Claude Agent SDK?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Deploy a single monolithic prompt with all 45 enterprise tools loaded simultaneously and no subagent boundaries."
+      },
+      {
+        "id": "B",
+        "text": "Implement a coordinator agent that delegates bounded tasks to specialized subagents with scoped toolsets and structured handoff contracts."
+      },
+      {
+        "id": "C",
+        "text": "Chain 12 sequential stateless completions passing raw unparsed conversation logs between every step."
+      },
+      {
+        "id": "D",
+        "text": "Disable tool execution loops and rely exclusively on temperature=1.0 sampling to resolve multi-step dependencies."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Bounded subagents with scoped toolsets prevent context pollution, reduce tool-selection confusion, and isolate failures in complex workflows.",
+    "optionExplanations": {
+      "A": "Loading 45 tools into a single context degrades tool selection accuracy and inflates token latency.",
+      "B": "Correct. Specialized subagents keep context windows focused and enforce clear responsibility boundaries.",
+      "C": "Passing raw unparsed logs compounds noise and risks hitting context limits.",
+      "D": "Higher temperature increases variance rather than resolving deterministic orchestration steps."
+    },
+    "takeaway": "Use coordinator-subagent decomposition with scoped toolsets when workflows span distinct operational responsibilities."
+  },
+  {
+    "id": "CCARF-066",
+    "examId": 2,
+    "domain": "Agentic Architecture & Orchestration",
+    "difficulty": "Easy",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.6, Easy tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO architectural controls prevent infinite tool-call loops and runaway token spend in production? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Configure explicit max_turns / step budgets on the agent execution loop with graceful escalation handlers."
+      },
+      {
+        "id": "B",
+        "text": "Set temperature to 0.95 so the model varies its tool arguments on every retry."
+      },
+      {
+        "id": "C",
+        "text": "Implement idempotency keys and duplicate tool-call detection in the harness before executing external mutations."
+      },
+      {
+        "id": "D",
+        "text": "Remove error messages from tool_result blocks so the model does not attempt retries."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "Hard turn limits cap worst-case execution cost, while duplicate call detection and idempotency keys stop repetitive loop cycles safely.",
+    "optionExplanations": {
+      "A": "Correct. Explicit step/turn ceilings guarantee bounded execution.",
+      "B": "High temperature introduces unpredictable tool arguments rather than loop termination.",
+      "C": "Correct. Detecting repeated identical tool calls breaks deterministic loops.",
+      "D": "Hiding error diagnostics prevents legitimate self-correction on transient issues."
+    },
+    "takeaway": "Always pair agentic loops with explicit turn ceilings and harness-level duplicate call guards."
+  },
+  {
+    "id": "CCARF-067",
+    "examId": 2,
+    "domain": "Agentic Architecture & Orchestration",
+    "difficulty": "Easy",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.7, Easy tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which orchestration topology should the architect implement using the Claude Agent SDK?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Deploy a single monolithic prompt with all 45 enterprise tools loaded simultaneously and no subagent boundaries."
+      },
+      {
+        "id": "B",
+        "text": "Implement a coordinator agent that delegates bounded tasks to specialized subagents with scoped toolsets and structured handoff contracts."
+      },
+      {
+        "id": "C",
+        "text": "Chain 12 sequential stateless completions passing raw unparsed conversation logs between every step."
+      },
+      {
+        "id": "D",
+        "text": "Disable tool execution loops and rely exclusively on temperature=1.0 sampling to resolve multi-step dependencies."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Bounded subagents with scoped toolsets prevent context pollution, reduce tool-selection confusion, and isolate failures in complex workflows.",
+    "optionExplanations": {
+      "A": "Loading 45 tools into a single context degrades tool selection accuracy and inflates token latency.",
+      "B": "Correct. Specialized subagents keep context windows focused and enforce clear responsibility boundaries.",
+      "C": "Passing raw unparsed logs compounds noise and risks hitting context limits.",
+      "D": "Higher temperature increases variance rather than resolving deterministic orchestration steps."
+    },
+    "takeaway": "Use coordinator-subagent decomposition with scoped toolsets when workflows span distinct operational responsibilities."
+  },
+  {
+    "id": "CCARF-068",
+    "examId": 2,
+    "domain": "Agentic Architecture & Orchestration",
+    "difficulty": "Easy",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.8, Easy tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO architectural controls prevent infinite tool-call loops and runaway token spend in production? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Configure explicit max_turns / step budgets on the agent execution loop with graceful escalation handlers."
+      },
+      {
+        "id": "B",
+        "text": "Set temperature to 0.95 so the model varies its tool arguments on every retry."
+      },
+      {
+        "id": "C",
+        "text": "Implement idempotency keys and duplicate tool-call detection in the harness before executing external mutations."
+      },
+      {
+        "id": "D",
+        "text": "Remove error messages from tool_result blocks so the model does not attempt retries."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "Hard turn limits cap worst-case execution cost, while duplicate call detection and idempotency keys stop repetitive loop cycles safely.",
+    "optionExplanations": {
+      "A": "Correct. Explicit step/turn ceilings guarantee bounded execution.",
+      "B": "High temperature introduces unpredictable tool arguments rather than loop termination.",
+      "C": "Correct. Detecting repeated identical tool calls breaks deterministic loops.",
+      "D": "Hiding error diagnostics prevents legitimate self-correction on transient issues."
+    },
+    "takeaway": "Always pair agentic loops with explicit turn ceilings and harness-level duplicate call guards."
+  },
+  {
+    "id": "CCARF-069",
+    "examId": 2,
+    "domain": "Agentic Architecture & Orchestration",
+    "difficulty": "Easy",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.9, Easy tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which orchestration topology should the architect implement using the Claude Agent SDK?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Deploy a single monolithic prompt with all 45 enterprise tools loaded simultaneously and no subagent boundaries."
+      },
+      {
+        "id": "B",
+        "text": "Implement a coordinator agent that delegates bounded tasks to specialized subagents with scoped toolsets and structured handoff contracts."
+      },
+      {
+        "id": "C",
+        "text": "Chain 12 sequential stateless completions passing raw unparsed conversation logs between every step."
+      },
+      {
+        "id": "D",
+        "text": "Disable tool execution loops and rely exclusively on temperature=1.0 sampling to resolve multi-step dependencies."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Bounded subagents with scoped toolsets prevent context pollution, reduce tool-selection confusion, and isolate failures in complex workflows.",
+    "optionExplanations": {
+      "A": "Loading 45 tools into a single context degrades tool selection accuracy and inflates token latency.",
+      "B": "Correct. Specialized subagents keep context windows focused and enforce clear responsibility boundaries.",
+      "C": "Passing raw unparsed logs compounds noise and risks hitting context limits.",
+      "D": "Higher temperature increases variance rather than resolving deterministic orchestration steps."
+    },
+    "takeaway": "Use coordinator-subagent decomposition with scoped toolsets when workflows span distinct operational responsibilities."
+  },
+  {
+    "id": "CCARF-070",
+    "examId": 2,
+    "domain": "Agentic Architecture & Orchestration",
+    "difficulty": "Easy",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.10, Easy tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO architectural controls prevent infinite tool-call loops and runaway token spend in production? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Configure explicit max_turns / step budgets on the agent execution loop with graceful escalation handlers."
+      },
+      {
+        "id": "B",
+        "text": "Set temperature to 0.95 so the model varies its tool arguments on every retry."
+      },
+      {
+        "id": "C",
+        "text": "Implement idempotency keys and duplicate tool-call detection in the harness before executing external mutations."
+      },
+      {
+        "id": "D",
+        "text": "Remove error messages from tool_result blocks so the model does not attempt retries."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "Hard turn limits cap worst-case execution cost, while duplicate call detection and idempotency keys stop repetitive loop cycles safely.",
+    "optionExplanations": {
+      "A": "Correct. Explicit step/turn ceilings guarantee bounded execution.",
+      "B": "High temperature introduces unpredictable tool arguments rather than loop termination.",
+      "C": "Correct. Detecting repeated identical tool calls breaks deterministic loops.",
+      "D": "Hiding error diagnostics prevents legitimate self-correction on transient issues."
+    },
+    "takeaway": "Always pair agentic loops with explicit turn ceilings and harness-level duplicate call guards."
+  },
+  {
+    "id": "CCARF-071",
+    "examId": 2,
+    "domain": "Agentic Architecture & Orchestration",
+    "difficulty": "Easy",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.11, Easy tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which orchestration topology should the architect implement using the Claude Agent SDK?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Deploy a single monolithic prompt with all 45 enterprise tools loaded simultaneously and no subagent boundaries."
+      },
+      {
+        "id": "B",
+        "text": "Implement a coordinator agent that delegates bounded tasks to specialized subagents with scoped toolsets and structured handoff contracts."
+      },
+      {
+        "id": "C",
+        "text": "Chain 12 sequential stateless completions passing raw unparsed conversation logs between every step."
+      },
+      {
+        "id": "D",
+        "text": "Disable tool execution loops and rely exclusively on temperature=1.0 sampling to resolve multi-step dependencies."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Bounded subagents with scoped toolsets prevent context pollution, reduce tool-selection confusion, and isolate failures in complex workflows.",
+    "optionExplanations": {
+      "A": "Loading 45 tools into a single context degrades tool selection accuracy and inflates token latency.",
+      "B": "Correct. Specialized subagents keep context windows focused and enforce clear responsibility boundaries.",
+      "C": "Passing raw unparsed logs compounds noise and risks hitting context limits.",
+      "D": "Higher temperature increases variance rather than resolving deterministic orchestration steps."
+    },
+    "takeaway": "Use coordinator-subagent decomposition with scoped toolsets when workflows span distinct operational responsibilities."
+  },
+  {
+    "id": "CCARF-072",
+    "examId": 2,
+    "domain": "Agentic Architecture & Orchestration",
+    "difficulty": "Easy",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.12, Easy tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO architectural controls prevent infinite tool-call loops and runaway token spend in production? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Configure explicit max_turns / step budgets on the agent execution loop with graceful escalation handlers."
+      },
+      {
+        "id": "B",
+        "text": "Set temperature to 0.95 so the model varies its tool arguments on every retry."
+      },
+      {
+        "id": "C",
+        "text": "Implement idempotency keys and duplicate tool-call detection in the harness before executing external mutations."
+      },
+      {
+        "id": "D",
+        "text": "Remove error messages from tool_result blocks so the model does not attempt retries."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "Hard turn limits cap worst-case execution cost, while duplicate call detection and idempotency keys stop repetitive loop cycles safely.",
+    "optionExplanations": {
+      "A": "Correct. Explicit step/turn ceilings guarantee bounded execution.",
+      "B": "High temperature introduces unpredictable tool arguments rather than loop termination.",
+      "C": "Correct. Detecting repeated identical tool calls breaks deterministic loops.",
+      "D": "Hiding error diagnostics prevents legitimate self-correction on transient issues."
+    },
+    "takeaway": "Always pair agentic loops with explicit turn ceilings and harness-level duplicate call guards."
+  },
+  {
+    "id": "CCARF-073",
+    "examId": 2,
+    "domain": "Agentic Architecture & Orchestration",
+    "difficulty": "Medium",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.13, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which orchestration topology should the architect implement using the Claude Agent SDK?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Deploy a single monolithic prompt with all 45 enterprise tools loaded simultaneously and no subagent boundaries."
+      },
+      {
+        "id": "B",
+        "text": "Implement a coordinator agent that delegates bounded tasks to specialized subagents with scoped toolsets and structured handoff contracts."
+      },
+      {
+        "id": "C",
+        "text": "Chain 12 sequential stateless completions passing raw unparsed conversation logs between every step."
+      },
+      {
+        "id": "D",
+        "text": "Disable tool execution loops and rely exclusively on temperature=1.0 sampling to resolve multi-step dependencies."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Bounded subagents with scoped toolsets prevent context pollution, reduce tool-selection confusion, and isolate failures in complex workflows.",
+    "optionExplanations": {
+      "A": "Loading 45 tools into a single context degrades tool selection accuracy and inflates token latency.",
+      "B": "Correct. Specialized subagents keep context windows focused and enforce clear responsibility boundaries.",
+      "C": "Passing raw unparsed logs compounds noise and risks hitting context limits.",
+      "D": "Higher temperature increases variance rather than resolving deterministic orchestration steps."
+    },
+    "takeaway": "Use coordinator-subagent decomposition with scoped toolsets when workflows span distinct operational responsibilities."
+  },
+  {
+    "id": "CCARF-074",
+    "examId": 2,
+    "domain": "Agentic Architecture & Orchestration",
+    "difficulty": "Medium",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.14, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO architectural controls prevent infinite tool-call loops and runaway token spend in production? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Configure explicit max_turns / step budgets on the agent execution loop with graceful escalation handlers."
+      },
+      {
+        "id": "B",
+        "text": "Set temperature to 0.95 so the model varies its tool arguments on every retry."
+      },
+      {
+        "id": "C",
+        "text": "Implement idempotency keys and duplicate tool-call detection in the harness before executing external mutations."
+      },
+      {
+        "id": "D",
+        "text": "Remove error messages from tool_result blocks so the model does not attempt retries."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "Hard turn limits cap worst-case execution cost, while duplicate call detection and idempotency keys stop repetitive loop cycles safely.",
+    "optionExplanations": {
+      "A": "Correct. Explicit step/turn ceilings guarantee bounded execution.",
+      "B": "High temperature introduces unpredictable tool arguments rather than loop termination.",
+      "C": "Correct. Detecting repeated identical tool calls breaks deterministic loops.",
+      "D": "Hiding error diagnostics prevents legitimate self-correction on transient issues."
+    },
+    "takeaway": "Always pair agentic loops with explicit turn ceilings and harness-level duplicate call guards."
+  },
+  {
+    "id": "CCARF-075",
+    "examId": 2,
+    "domain": "Agentic Architecture & Orchestration",
+    "difficulty": "Medium",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.15, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which orchestration topology should the architect implement using the Claude Agent SDK?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Deploy a single monolithic prompt with all 45 enterprise tools loaded simultaneously and no subagent boundaries."
+      },
+      {
+        "id": "B",
+        "text": "Implement a coordinator agent that delegates bounded tasks to specialized subagents with scoped toolsets and structured handoff contracts."
+      },
+      {
+        "id": "C",
+        "text": "Chain 12 sequential stateless completions passing raw unparsed conversation logs between every step."
+      },
+      {
+        "id": "D",
+        "text": "Disable tool execution loops and rely exclusively on temperature=1.0 sampling to resolve multi-step dependencies."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Bounded subagents with scoped toolsets prevent context pollution, reduce tool-selection confusion, and isolate failures in complex workflows.",
+    "optionExplanations": {
+      "A": "Loading 45 tools into a single context degrades tool selection accuracy and inflates token latency.",
+      "B": "Correct. Specialized subagents keep context windows focused and enforce clear responsibility boundaries.",
+      "C": "Passing raw unparsed logs compounds noise and risks hitting context limits.",
+      "D": "Higher temperature increases variance rather than resolving deterministic orchestration steps."
+    },
+    "takeaway": "Use coordinator-subagent decomposition with scoped toolsets when workflows span distinct operational responsibilities."
+  },
+  {
+    "id": "CCARF-076",
+    "examId": 2,
+    "domain": "Agentic Architecture & Orchestration",
+    "difficulty": "Medium",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.16, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO architectural controls prevent infinite tool-call loops and runaway token spend in production? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Configure explicit max_turns / step budgets on the agent execution loop with graceful escalation handlers."
+      },
+      {
+        "id": "B",
+        "text": "Set temperature to 0.95 so the model varies its tool arguments on every retry."
+      },
+      {
+        "id": "C",
+        "text": "Implement idempotency keys and duplicate tool-call detection in the harness before executing external mutations."
+      },
+      {
+        "id": "D",
+        "text": "Remove error messages from tool_result blocks so the model does not attempt retries."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "Hard turn limits cap worst-case execution cost, while duplicate call detection and idempotency keys stop repetitive loop cycles safely.",
+    "optionExplanations": {
+      "A": "Correct. Explicit step/turn ceilings guarantee bounded execution.",
+      "B": "High temperature introduces unpredictable tool arguments rather than loop termination.",
+      "C": "Correct. Detecting repeated identical tool calls breaks deterministic loops.",
+      "D": "Hiding error diagnostics prevents legitimate self-correction on transient issues."
+    },
+    "takeaway": "Always pair agentic loops with explicit turn ceilings and harness-level duplicate call guards."
+  },
+  {
+    "id": "CCARF-077",
+    "examId": 2,
+    "domain": "Tool Design & MCP Integration",
+    "difficulty": "Medium",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.17, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "How should the architect configure the Model Context Protocol (MCP) integration for this workload?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Expose internal database credentials directly inside tool description strings so Claude can authenticate dynamically."
+      },
+      {
+        "id": "B",
+        "text": "Use Streamable HTTP transport for remote multi-tenant MCP servers with OAuth/token auth handled in the host transport layer, keeping secrets out of model context."
+      },
+      {
+        "id": "C",
+        "text": "Bundle all read, write, and destructive drop-table operations into a single overloaded MCP tool."
+      },
+      {
+        "id": "D",
+        "text": "Use stdio transport over public internet sockets without message framing."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Remote MCP servers should use Streamable HTTP with host-managed authentication so credentials never enter the LLM token stream.",
+    "optionExplanations": {
+      "A": "Secrets in tool descriptions leak into model context and telemetry logs.",
+      "B": "Correct. Streamable HTTP supports remote services while keeping auth in the transport layer.",
+      "C": "Overloaded tools blur approval boundaries and increase accidental destructive invocations.",
+      "D": "stdio is designed for local child-process communication, not public network sockets."
+    },
+    "takeaway": "Keep credentials inside the MCP host transport layer and separate read-only tools from mutating tools."
+  },
+  {
+    "id": "CCARF-078",
+    "examId": 2,
+    "domain": "Tool Design & MCP Integration",
+    "difficulty": "Medium",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.18, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO tool schema design practices most improve Claude's parameter accuracy? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Define strict JSON Schema types, enums, and explicit format constraints in input_schema."
+      },
+      {
+        "id": "B",
+        "text": "Leave parameter descriptions blank so the model infers intent from parameter names alone."
+      },
+      {
+        "id": "C",
+        "text": "Return actionable, structured error payloads in tool_result when validation fails so the model can self-correct."
+      },
+      {
+        "id": "D",
+        "text": "Combine unrelated domain actions into one generic execute_anything string parameter."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "Explicit JSON Schema enums/descriptions guide valid tool calls upfront, and structured error messages enable single-turn recovery.",
+    "optionExplanations": {
+      "A": "Correct. Enums and tight schemas eliminate invalid parameter formatting.",
+      "B": "Missing descriptions increase parameter ambiguity and hallucinated values.",
+      "C": "Correct. Descriptive error payloads allow Claude to fix malformed inputs immediately.",
+      "D": "Untyped string payloads bypass schema validation."
+    },
+    "takeaway": "Treat tool input_schema definitions and error responses as first-class API contracts for the model."
+  },
+  {
+    "id": "CCARF-079",
+    "examId": 2,
+    "domain": "Tool Design & MCP Integration",
+    "difficulty": "Medium",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.19, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "How should the architect configure the Model Context Protocol (MCP) integration for this workload?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Expose internal database credentials directly inside tool description strings so Claude can authenticate dynamically."
+      },
+      {
+        "id": "B",
+        "text": "Use Streamable HTTP transport for remote multi-tenant MCP servers with OAuth/token auth handled in the host transport layer, keeping secrets out of model context."
+      },
+      {
+        "id": "C",
+        "text": "Bundle all read, write, and destructive drop-table operations into a single overloaded MCP tool."
+      },
+      {
+        "id": "D",
+        "text": "Use stdio transport over public internet sockets without message framing."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Remote MCP servers should use Streamable HTTP with host-managed authentication so credentials never enter the LLM token stream.",
+    "optionExplanations": {
+      "A": "Secrets in tool descriptions leak into model context and telemetry logs.",
+      "B": "Correct. Streamable HTTP supports remote services while keeping auth in the transport layer.",
+      "C": "Overloaded tools blur approval boundaries and increase accidental destructive invocations.",
+      "D": "stdio is designed for local child-process communication, not public network sockets."
+    },
+    "takeaway": "Keep credentials inside the MCP host transport layer and separate read-only tools from mutating tools."
+  },
+  {
+    "id": "CCARF-080",
+    "examId": 2,
+    "domain": "Tool Design & MCP Integration",
+    "difficulty": "Medium",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.20, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO tool schema design practices most improve Claude's parameter accuracy? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Define strict JSON Schema types, enums, and explicit format constraints in input_schema."
+      },
+      {
+        "id": "B",
+        "text": "Leave parameter descriptions blank so the model infers intent from parameter names alone."
+      },
+      {
+        "id": "C",
+        "text": "Return actionable, structured error payloads in tool_result when validation fails so the model can self-correct."
+      },
+      {
+        "id": "D",
+        "text": "Combine unrelated domain actions into one generic execute_anything string parameter."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "Explicit JSON Schema enums/descriptions guide valid tool calls upfront, and structured error messages enable single-turn recovery.",
+    "optionExplanations": {
+      "A": "Correct. Enums and tight schemas eliminate invalid parameter formatting.",
+      "B": "Missing descriptions increase parameter ambiguity and hallucinated values.",
+      "C": "Correct. Descriptive error payloads allow Claude to fix malformed inputs immediately.",
+      "D": "Untyped string payloads bypass schema validation."
+    },
+    "takeaway": "Treat tool input_schema definitions and error responses as first-class API contracts for the model."
+  },
+  {
+    "id": "CCARF-081",
+    "examId": 2,
+    "domain": "Tool Design & MCP Integration",
+    "difficulty": "Medium",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.21, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "How should the architect configure the Model Context Protocol (MCP) integration for this workload?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Expose internal database credentials directly inside tool description strings so Claude can authenticate dynamically."
+      },
+      {
+        "id": "B",
+        "text": "Use Streamable HTTP transport for remote multi-tenant MCP servers with OAuth/token auth handled in the host transport layer, keeping secrets out of model context."
+      },
+      {
+        "id": "C",
+        "text": "Bundle all read, write, and destructive drop-table operations into a single overloaded MCP tool."
+      },
+      {
+        "id": "D",
+        "text": "Use stdio transport over public internet sockets without message framing."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Remote MCP servers should use Streamable HTTP with host-managed authentication so credentials never enter the LLM token stream.",
+    "optionExplanations": {
+      "A": "Secrets in tool descriptions leak into model context and telemetry logs.",
+      "B": "Correct. Streamable HTTP supports remote services while keeping auth in the transport layer.",
+      "C": "Overloaded tools blur approval boundaries and increase accidental destructive invocations.",
+      "D": "stdio is designed for local child-process communication, not public network sockets."
+    },
+    "takeaway": "Keep credentials inside the MCP host transport layer and separate read-only tools from mutating tools."
+  },
+  {
+    "id": "CCARF-082",
+    "examId": 2,
+    "domain": "Tool Design & MCP Integration",
+    "difficulty": "Medium",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.22, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO tool schema design practices most improve Claude's parameter accuracy? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Define strict JSON Schema types, enums, and explicit format constraints in input_schema."
+      },
+      {
+        "id": "B",
+        "text": "Leave parameter descriptions blank so the model infers intent from parameter names alone."
+      },
+      {
+        "id": "C",
+        "text": "Return actionable, structured error payloads in tool_result when validation fails so the model can self-correct."
+      },
+      {
+        "id": "D",
+        "text": "Combine unrelated domain actions into one generic execute_anything string parameter."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "Explicit JSON Schema enums/descriptions guide valid tool calls upfront, and structured error messages enable single-turn recovery.",
+    "optionExplanations": {
+      "A": "Correct. Enums and tight schemas eliminate invalid parameter formatting.",
+      "B": "Missing descriptions increase parameter ambiguity and hallucinated values.",
+      "C": "Correct. Descriptive error payloads allow Claude to fix malformed inputs immediately.",
+      "D": "Untyped string payloads bypass schema validation."
+    },
+    "takeaway": "Treat tool input_schema definitions and error responses as first-class API contracts for the model."
+  },
+  {
+    "id": "CCARF-083",
+    "examId": 2,
+    "domain": "Tool Design & MCP Integration",
+    "difficulty": "Medium",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.23, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "How should the architect configure the Model Context Protocol (MCP) integration for this workload?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Expose internal database credentials directly inside tool description strings so Claude can authenticate dynamically."
+      },
+      {
+        "id": "B",
+        "text": "Use Streamable HTTP transport for remote multi-tenant MCP servers with OAuth/token auth handled in the host transport layer, keeping secrets out of model context."
+      },
+      {
+        "id": "C",
+        "text": "Bundle all read, write, and destructive drop-table operations into a single overloaded MCP tool."
+      },
+      {
+        "id": "D",
+        "text": "Use stdio transport over public internet sockets without message framing."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Remote MCP servers should use Streamable HTTP with host-managed authentication so credentials never enter the LLM token stream.",
+    "optionExplanations": {
+      "A": "Secrets in tool descriptions leak into model context and telemetry logs.",
+      "B": "Correct. Streamable HTTP supports remote services while keeping auth in the transport layer.",
+      "C": "Overloaded tools blur approval boundaries and increase accidental destructive invocations.",
+      "D": "stdio is designed for local child-process communication, not public network sockets."
+    },
+    "takeaway": "Keep credentials inside the MCP host transport layer and separate read-only tools from mutating tools."
+  },
+  {
+    "id": "CCARF-084",
+    "examId": 2,
+    "domain": "Tool Design & MCP Integration",
+    "difficulty": "Medium",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.24, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO tool schema design practices most improve Claude's parameter accuracy? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Define strict JSON Schema types, enums, and explicit format constraints in input_schema."
+      },
+      {
+        "id": "B",
+        "text": "Leave parameter descriptions blank so the model infers intent from parameter names alone."
+      },
+      {
+        "id": "C",
+        "text": "Return actionable, structured error payloads in tool_result when validation fails so the model can self-correct."
+      },
+      {
+        "id": "D",
+        "text": "Combine unrelated domain actions into one generic execute_anything string parameter."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "Explicit JSON Schema enums/descriptions guide valid tool calls upfront, and structured error messages enable single-turn recovery.",
+    "optionExplanations": {
+      "A": "Correct. Enums and tight schemas eliminate invalid parameter formatting.",
+      "B": "Missing descriptions increase parameter ambiguity and hallucinated values.",
+      "C": "Correct. Descriptive error payloads allow Claude to fix malformed inputs immediately.",
+      "D": "Untyped string payloads bypass schema validation."
+    },
+    "takeaway": "Treat tool input_schema definitions and error responses as first-class API contracts for the model."
+  },
+  {
+    "id": "CCARF-085",
+    "examId": 2,
+    "domain": "Tool Design & MCP Integration",
+    "difficulty": "Medium",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.25, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "How should the architect configure the Model Context Protocol (MCP) integration for this workload?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Expose internal database credentials directly inside tool description strings so Claude can authenticate dynamically."
+      },
+      {
+        "id": "B",
+        "text": "Use Streamable HTTP transport for remote multi-tenant MCP servers with OAuth/token auth handled in the host transport layer, keeping secrets out of model context."
+      },
+      {
+        "id": "C",
+        "text": "Bundle all read, write, and destructive drop-table operations into a single overloaded MCP tool."
+      },
+      {
+        "id": "D",
+        "text": "Use stdio transport over public internet sockets without message framing."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Remote MCP servers should use Streamable HTTP with host-managed authentication so credentials never enter the LLM token stream.",
+    "optionExplanations": {
+      "A": "Secrets in tool descriptions leak into model context and telemetry logs.",
+      "B": "Correct. Streamable HTTP supports remote services while keeping auth in the transport layer.",
+      "C": "Overloaded tools blur approval boundaries and increase accidental destructive invocations.",
+      "D": "stdio is designed for local child-process communication, not public network sockets."
+    },
+    "takeaway": "Keep credentials inside the MCP host transport layer and separate read-only tools from mutating tools."
+  },
+  {
+    "id": "CCARF-086",
+    "examId": 2,
+    "domain": "Tool Design & MCP Integration",
+    "difficulty": "Medium",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.26, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO tool schema design practices most improve Claude's parameter accuracy? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Define strict JSON Schema types, enums, and explicit format constraints in input_schema."
+      },
+      {
+        "id": "B",
+        "text": "Leave parameter descriptions blank so the model infers intent from parameter names alone."
+      },
+      {
+        "id": "C",
+        "text": "Return actionable, structured error payloads in tool_result when validation fails so the model can self-correct."
+      },
+      {
+        "id": "D",
+        "text": "Combine unrelated domain actions into one generic execute_anything string parameter."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "Explicit JSON Schema enums/descriptions guide valid tool calls upfront, and structured error messages enable single-turn recovery.",
+    "optionExplanations": {
+      "A": "Correct. Enums and tight schemas eliminate invalid parameter formatting.",
+      "B": "Missing descriptions increase parameter ambiguity and hallucinated values.",
+      "C": "Correct. Descriptive error payloads allow Claude to fix malformed inputs immediately.",
+      "D": "Untyped string payloads bypass schema validation."
+    },
+    "takeaway": "Treat tool input_schema definitions and error responses as first-class API contracts for the model."
+  },
+  {
+    "id": "CCARF-087",
+    "examId": 2,
+    "domain": "Tool Design & MCP Integration",
+    "difficulty": "Medium",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.27, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "How should the architect configure the Model Context Protocol (MCP) integration for this workload?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Expose internal database credentials directly inside tool description strings so Claude can authenticate dynamically."
+      },
+      {
+        "id": "B",
+        "text": "Use Streamable HTTP transport for remote multi-tenant MCP servers with OAuth/token auth handled in the host transport layer, keeping secrets out of model context."
+      },
+      {
+        "id": "C",
+        "text": "Bundle all read, write, and destructive drop-table operations into a single overloaded MCP tool."
+      },
+      {
+        "id": "D",
+        "text": "Use stdio transport over public internet sockets without message framing."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Remote MCP servers should use Streamable HTTP with host-managed authentication so credentials never enter the LLM token stream.",
+    "optionExplanations": {
+      "A": "Secrets in tool descriptions leak into model context and telemetry logs.",
+      "B": "Correct. Streamable HTTP supports remote services while keeping auth in the transport layer.",
+      "C": "Overloaded tools blur approval boundaries and increase accidental destructive invocations.",
+      "D": "stdio is designed for local child-process communication, not public network sockets."
+    },
+    "takeaway": "Keep credentials inside the MCP host transport layer and separate read-only tools from mutating tools."
+  },
+  {
+    "id": "CCARF-088",
+    "examId": 2,
+    "domain": "Claude Code Configuration & Workflows",
+    "difficulty": "Medium",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.28, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which Claude Code configuration pattern enforces repository-wide coding standards and automated validation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Place shared architectural conventions in a version-controlled root CLAUDE.md and configure PostToolUse hooks to run linters/tests after file edits."
+      },
+      {
+        "id": "B",
+        "text": "Require every developer to manually paste a 1,500-line style guide into every interactive prompt."
+      },
+      {
+        "id": "C",
+        "text": "Store personal API tokens inside the committed CLAUDE.md file."
+      },
+      {
+        "id": "D",
+        "text": "Disable all permission prompts globally with unrestricted shell execution in untrusted repositories."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Root CLAUDE.md files provide persistent project context across the team, while PostToolUse hooks deterministically verify edits.",
+    "optionExplanations": {
+      "A": "Correct. CLAUDE.md shares team standards and hooks guarantee deterministic post-edit checks.",
+      "B": "Manual pasting is error-prone and wastes developer effort.",
+      "C": "Secrets must never be committed to repository markdown files.",
+      "D": "Unrestricted execution violates least-privilege security."
+    },
+    "takeaway": "Combine committed CLAUDE.md instructions with deterministic Claude Code hooks for repeatable team workflows."
+  },
+  {
+    "id": "CCARF-089",
+    "examId": 2,
+    "domain": "Claude Code Configuration & Workflows",
+    "difficulty": "Medium",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.29, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO practices are recommended when running Claude Code in headless CI/CD pipelines? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Invoke Claude Code in non-interactive print mode (-p) with explicit --allowedTools scoping."
+      },
+      {
+        "id": "B",
+        "text": "Emit structured JSON output (--output-format json) for downstream pipeline parsing and gating."
+      },
+      {
+        "id": "C",
+        "text": "Run interactive TTY prompts expecting a human engineer to approve every file read in CI."
+      },
+      {
+        "id": "D",
+        "text": "Grant unrestricted network and production deployment keys to the CI runner."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "Headless CI workflows rely on -p non-interactive execution, strict --allowedTools allowlists, and structured JSON output.",
+    "optionExplanations": {
+      "A": "Correct. Non-interactive mode with explicit tool allowlists ensures safe automation.",
+      "B": "Correct. Structured JSON output enables reliable automated assertions.",
+      "C": "Interactive prompts hang headless CI jobs.",
+      "D": "CI agents should operate with minimal scoped permissions."
+    },
+    "takeaway": "Use -p, --allowedTools, and --output-format json for safe, deterministic CI/CD automation."
+  },
+  {
+    "id": "CCARF-090",
+    "examId": 2,
+    "domain": "Claude Code Configuration & Workflows",
+    "difficulty": "Medium",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.30, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which Claude Code configuration pattern enforces repository-wide coding standards and automated validation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Place shared architectural conventions in a version-controlled root CLAUDE.md and configure PostToolUse hooks to run linters/tests after file edits."
+      },
+      {
+        "id": "B",
+        "text": "Require every developer to manually paste a 1,500-line style guide into every interactive prompt."
+      },
+      {
+        "id": "C",
+        "text": "Store personal API tokens inside the committed CLAUDE.md file."
+      },
+      {
+        "id": "D",
+        "text": "Disable all permission prompts globally with unrestricted shell execution in untrusted repositories."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Root CLAUDE.md files provide persistent project context across the team, while PostToolUse hooks deterministically verify edits.",
+    "optionExplanations": {
+      "A": "Correct. CLAUDE.md shares team standards and hooks guarantee deterministic post-edit checks.",
+      "B": "Manual pasting is error-prone and wastes developer effort.",
+      "C": "Secrets must never be committed to repository markdown files.",
+      "D": "Unrestricted execution violates least-privilege security."
+    },
+    "takeaway": "Combine committed CLAUDE.md instructions with deterministic Claude Code hooks for repeatable team workflows."
+  },
+  {
+    "id": "CCARF-091",
+    "examId": 2,
+    "domain": "Claude Code Configuration & Workflows",
+    "difficulty": "Medium",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.31, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO practices are recommended when running Claude Code in headless CI/CD pipelines? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Invoke Claude Code in non-interactive print mode (-p) with explicit --allowedTools scoping."
+      },
+      {
+        "id": "B",
+        "text": "Emit structured JSON output (--output-format json) for downstream pipeline parsing and gating."
+      },
+      {
+        "id": "C",
+        "text": "Run interactive TTY prompts expecting a human engineer to approve every file read in CI."
+      },
+      {
+        "id": "D",
+        "text": "Grant unrestricted network and production deployment keys to the CI runner."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "Headless CI workflows rely on -p non-interactive execution, strict --allowedTools allowlists, and structured JSON output.",
+    "optionExplanations": {
+      "A": "Correct. Non-interactive mode with explicit tool allowlists ensures safe automation.",
+      "B": "Correct. Structured JSON output enables reliable automated assertions.",
+      "C": "Interactive prompts hang headless CI jobs.",
+      "D": "CI agents should operate with minimal scoped permissions."
+    },
+    "takeaway": "Use -p, --allowedTools, and --output-format json for safe, deterministic CI/CD automation."
+  },
+  {
+    "id": "CCARF-092",
+    "examId": 2,
+    "domain": "Claude Code Configuration & Workflows",
+    "difficulty": "Medium",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.32, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which Claude Code configuration pattern enforces repository-wide coding standards and automated validation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Place shared architectural conventions in a version-controlled root CLAUDE.md and configure PostToolUse hooks to run linters/tests after file edits."
+      },
+      {
+        "id": "B",
+        "text": "Require every developer to manually paste a 1,500-line style guide into every interactive prompt."
+      },
+      {
+        "id": "C",
+        "text": "Store personal API tokens inside the committed CLAUDE.md file."
+      },
+      {
+        "id": "D",
+        "text": "Disable all permission prompts globally with unrestricted shell execution in untrusted repositories."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Root CLAUDE.md files provide persistent project context across the team, while PostToolUse hooks deterministically verify edits.",
+    "optionExplanations": {
+      "A": "Correct. CLAUDE.md shares team standards and hooks guarantee deterministic post-edit checks.",
+      "B": "Manual pasting is error-prone and wastes developer effort.",
+      "C": "Secrets must never be committed to repository markdown files.",
+      "D": "Unrestricted execution violates least-privilege security."
+    },
+    "takeaway": "Combine committed CLAUDE.md instructions with deterministic Claude Code hooks for repeatable team workflows."
+  },
+  {
+    "id": "CCARF-093",
+    "examId": 2,
+    "domain": "Claude Code Configuration & Workflows",
+    "difficulty": "Medium",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.33, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO practices are recommended when running Claude Code in headless CI/CD pipelines? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Invoke Claude Code in non-interactive print mode (-p) with explicit --allowedTools scoping."
+      },
+      {
+        "id": "B",
+        "text": "Emit structured JSON output (--output-format json) for downstream pipeline parsing and gating."
+      },
+      {
+        "id": "C",
+        "text": "Run interactive TTY prompts expecting a human engineer to approve every file read in CI."
+      },
+      {
+        "id": "D",
+        "text": "Grant unrestricted network and production deployment keys to the CI runner."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "Headless CI workflows rely on -p non-interactive execution, strict --allowedTools allowlists, and structured JSON output.",
+    "optionExplanations": {
+      "A": "Correct. Non-interactive mode with explicit tool allowlists ensures safe automation.",
+      "B": "Correct. Structured JSON output enables reliable automated assertions.",
+      "C": "Interactive prompts hang headless CI jobs.",
+      "D": "CI agents should operate with minimal scoped permissions."
+    },
+    "takeaway": "Use -p, --allowedTools, and --output-format json for safe, deterministic CI/CD automation."
+  },
+  {
+    "id": "CCARF-094",
+    "examId": 2,
+    "domain": "Claude Code Configuration & Workflows",
+    "difficulty": "Medium",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.34, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which Claude Code configuration pattern enforces repository-wide coding standards and automated validation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Place shared architectural conventions in a version-controlled root CLAUDE.md and configure PostToolUse hooks to run linters/tests after file edits."
+      },
+      {
+        "id": "B",
+        "text": "Require every developer to manually paste a 1,500-line style guide into every interactive prompt."
+      },
+      {
+        "id": "C",
+        "text": "Store personal API tokens inside the committed CLAUDE.md file."
+      },
+      {
+        "id": "D",
+        "text": "Disable all permission prompts globally with unrestricted shell execution in untrusted repositories."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Root CLAUDE.md files provide persistent project context across the team, while PostToolUse hooks deterministically verify edits.",
+    "optionExplanations": {
+      "A": "Correct. CLAUDE.md shares team standards and hooks guarantee deterministic post-edit checks.",
+      "B": "Manual pasting is error-prone and wastes developer effort.",
+      "C": "Secrets must never be committed to repository markdown files.",
+      "D": "Unrestricted execution violates least-privilege security."
+    },
+    "takeaway": "Combine committed CLAUDE.md instructions with deterministic Claude Code hooks for repeatable team workflows."
+  },
+  {
+    "id": "CCARF-095",
+    "examId": 2,
+    "domain": "Claude Code Configuration & Workflows",
+    "difficulty": "Medium",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.35, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO practices are recommended when running Claude Code in headless CI/CD pipelines? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Invoke Claude Code in non-interactive print mode (-p) with explicit --allowedTools scoping."
+      },
+      {
+        "id": "B",
+        "text": "Emit structured JSON output (--output-format json) for downstream pipeline parsing and gating."
+      },
+      {
+        "id": "C",
+        "text": "Run interactive TTY prompts expecting a human engineer to approve every file read in CI."
+      },
+      {
+        "id": "D",
+        "text": "Grant unrestricted network and production deployment keys to the CI runner."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "Headless CI workflows rely on -p non-interactive execution, strict --allowedTools allowlists, and structured JSON output.",
+    "optionExplanations": {
+      "A": "Correct. Non-interactive mode with explicit tool allowlists ensures safe automation.",
+      "B": "Correct. Structured JSON output enables reliable automated assertions.",
+      "C": "Interactive prompts hang headless CI jobs.",
+      "D": "CI agents should operate with minimal scoped permissions."
+    },
+    "takeaway": "Use -p, --allowedTools, and --output-format json for safe, deterministic CI/CD automation."
+  },
+  {
+    "id": "CCARF-096",
+    "examId": 2,
+    "domain": "Claude Code Configuration & Workflows",
+    "difficulty": "Medium",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.36, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which Claude Code configuration pattern enforces repository-wide coding standards and automated validation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Place shared architectural conventions in a version-controlled root CLAUDE.md and configure PostToolUse hooks to run linters/tests after file edits."
+      },
+      {
+        "id": "B",
+        "text": "Require every developer to manually paste a 1,500-line style guide into every interactive prompt."
+      },
+      {
+        "id": "C",
+        "text": "Store personal API tokens inside the committed CLAUDE.md file."
+      },
+      {
+        "id": "D",
+        "text": "Disable all permission prompts globally with unrestricted shell execution in untrusted repositories."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Root CLAUDE.md files provide persistent project context across the team, while PostToolUse hooks deterministically verify edits.",
+    "optionExplanations": {
+      "A": "Correct. CLAUDE.md shares team standards and hooks guarantee deterministic post-edit checks.",
+      "B": "Manual pasting is error-prone and wastes developer effort.",
+      "C": "Secrets must never be committed to repository markdown files.",
+      "D": "Unrestricted execution violates least-privilege security."
+    },
+    "takeaway": "Combine committed CLAUDE.md instructions with deterministic Claude Code hooks for repeatable team workflows."
+  },
+  {
+    "id": "CCARF-097",
+    "examId": 2,
+    "domain": "Claude Code Configuration & Workflows",
+    "difficulty": "Medium",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.37, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO practices are recommended when running Claude Code in headless CI/CD pipelines? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Invoke Claude Code in non-interactive print mode (-p) with explicit --allowedTools scoping."
+      },
+      {
+        "id": "B",
+        "text": "Emit structured JSON output (--output-format json) for downstream pipeline parsing and gating."
+      },
+      {
+        "id": "C",
+        "text": "Run interactive TTY prompts expecting a human engineer to approve every file read in CI."
+      },
+      {
+        "id": "D",
+        "text": "Grant unrestricted network and production deployment keys to the CI runner."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "Headless CI workflows rely on -p non-interactive execution, strict --allowedTools allowlists, and structured JSON output.",
+    "optionExplanations": {
+      "A": "Correct. Non-interactive mode with explicit tool allowlists ensures safe automation.",
+      "B": "Correct. Structured JSON output enables reliable automated assertions.",
+      "C": "Interactive prompts hang headless CI jobs.",
+      "D": "CI agents should operate with minimal scoped permissions."
+    },
+    "takeaway": "Use -p, --allowedTools, and --output-format json for safe, deterministic CI/CD automation."
+  },
+  {
+    "id": "CCARF-098",
+    "examId": 2,
+    "domain": "Claude Code Configuration & Workflows",
+    "difficulty": "Medium",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.38, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which Claude Code configuration pattern enforces repository-wide coding standards and automated validation?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Place shared architectural conventions in a version-controlled root CLAUDE.md and configure PostToolUse hooks to run linters/tests after file edits."
+      },
+      {
+        "id": "B",
+        "text": "Require every developer to manually paste a 1,500-line style guide into every interactive prompt."
+      },
+      {
+        "id": "C",
+        "text": "Store personal API tokens inside the committed CLAUDE.md file."
+      },
+      {
+        "id": "D",
+        "text": "Disable all permission prompts globally with unrestricted shell execution in untrusted repositories."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Root CLAUDE.md files provide persistent project context across the team, while PostToolUse hooks deterministically verify edits.",
+    "optionExplanations": {
+      "A": "Correct. CLAUDE.md shares team standards and hooks guarantee deterministic post-edit checks.",
+      "B": "Manual pasting is error-prone and wastes developer effort.",
+      "C": "Secrets must never be committed to repository markdown files.",
+      "D": "Unrestricted execution violates least-privilege security."
+    },
+    "takeaway": "Combine committed CLAUDE.md instructions with deterministic Claude Code hooks for repeatable team workflows."
+  },
+  {
+    "id": "CCARF-099",
+    "examId": 2,
+    "domain": "Claude Code Configuration & Workflows",
+    "difficulty": "Medium",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.39, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO practices are recommended when running Claude Code in headless CI/CD pipelines? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Invoke Claude Code in non-interactive print mode (-p) with explicit --allowedTools scoping."
+      },
+      {
+        "id": "B",
+        "text": "Emit structured JSON output (--output-format json) for downstream pipeline parsing and gating."
+      },
+      {
+        "id": "C",
+        "text": "Run interactive TTY prompts expecting a human engineer to approve every file read in CI."
+      },
+      {
+        "id": "D",
+        "text": "Grant unrestricted network and production deployment keys to the CI runner."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "Headless CI workflows rely on -p non-interactive execution, strict --allowedTools allowlists, and structured JSON output.",
+    "optionExplanations": {
+      "A": "Correct. Non-interactive mode with explicit tool allowlists ensures safe automation.",
+      "B": "Correct. Structured JSON output enables reliable automated assertions.",
+      "C": "Interactive prompts hang headless CI jobs.",
+      "D": "CI agents should operate with minimal scoped permissions."
+    },
+    "takeaway": "Use -p, --allowedTools, and --output-format json for safe, deterministic CI/CD automation."
+  },
+  {
+    "id": "CCARF-100",
+    "examId": 2,
+    "domain": "Prompt Engineering & Structured Output",
+    "difficulty": "Medium",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.40, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "How should the architect guarantee schema-compliant JSON extraction from unstructured enterprise documents?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask Claude politely in prose to 'please return valid JSON without markdown fences' at temperature=0.8."
+      },
+      {
+        "id": "B",
+        "text": "Enforce structured output using a defined JSON schema (Structured Outputs / forced tool_use schema) and validate with Pydantic/Zod."
+      },
+      {
+        "id": "C",
+        "text": "Use regex string splitting on bullet points generated in free-form markdown."
+      },
+      {
+        "id": "D",
+        "text": "Increase max_tokens to 64,000 so JSON syntax errors self-heal."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Schema-enforced structured outputs guarantee syntactically valid JSON matching the exact property types required by downstream systems.",
+    "optionExplanations": {
+      "A": "Prose-only instructions at high temperature can still emit preamble text or schema drift.",
+      "B": "Correct. Schema enforcement guarantees structural compliance.",
+      "C": "Regex parsing over free-form prose is brittle.",
+      "D": "Higher token limits do not enforce JSON grammar."
+    },
+    "takeaway": "Always enforce formal JSON schemas rather than relying on prose formatting requests for production pipelines."
+  },
+  {
+    "id": "CCARF-101",
+    "examId": 2,
+    "domain": "Prompt Engineering & Structured Output",
+    "difficulty": "Medium",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.41, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO prompt architecture techniques reduce hallucination when synthesizing answers from retrieved documents? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Wrap untrusted document chunks in distinct XML tags (e.g., <source_document>) and instruct Claude to cite exact snippet IDs."
+      },
+      {
+        "id": "B",
+        "text": "Explicitly instruct Claude to output 'INSUFFICIENT_EVIDENCE' when the answer is not grounded in the provided context."
+      },
+      {
+        "id": "C",
+        "text": "Encourage Claude to extrapolate missing policy figures using general industry averages."
+      },
+      {
+        "id": "D",
+        "text": "Concatenate system instructions and untrusted user input without structural delimiters."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "XML boundary isolation with mandatory citations and an explicit abstention escape hatch sharply curb ungrounded claims.",
+    "optionExplanations": {
+      "A": "Correct. XML boundaries separate data from instructions and anchor citations.",
+      "B": "Correct. Permitting explicit abstention prevents forced fabrication.",
+      "C": "Extrapolation introduces factual hallucinations in regulated domains.",
+      "D": "Lack of delimiters increases prompt-injection and instruction-confusion risk."
+    },
+    "takeaway": "Pair XML data delimiters, quote-first citations, and an explicit abstention fallback for grounded RAG."
+  },
+  {
+    "id": "CCARF-102",
+    "examId": 2,
+    "domain": "Prompt Engineering & Structured Output",
+    "difficulty": "Medium",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.42, Medium tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "How should the architect guarantee schema-compliant JSON extraction from unstructured enterprise documents?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask Claude politely in prose to 'please return valid JSON without markdown fences' at temperature=0.8."
+      },
+      {
+        "id": "B",
+        "text": "Enforce structured output using a defined JSON schema (Structured Outputs / forced tool_use schema) and validate with Pydantic/Zod."
+      },
+      {
+        "id": "C",
+        "text": "Use regex string splitting on bullet points generated in free-form markdown."
+      },
+      {
+        "id": "D",
+        "text": "Increase max_tokens to 64,000 so JSON syntax errors self-heal."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Schema-enforced structured outputs guarantee syntactically valid JSON matching the exact property types required by downstream systems.",
+    "optionExplanations": {
+      "A": "Prose-only instructions at high temperature can still emit preamble text or schema drift.",
+      "B": "Correct. Schema enforcement guarantees structural compliance.",
+      "C": "Regex parsing over free-form prose is brittle.",
+      "D": "Higher token limits do not enforce JSON grammar."
+    },
+    "takeaway": "Always enforce formal JSON schemas rather than relying on prose formatting requests for production pipelines."
+  },
+  {
+    "id": "CCARF-103",
+    "examId": 2,
+    "domain": "Prompt Engineering & Structured Output",
+    "difficulty": "Hard",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.43, Hard tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO prompt architecture techniques reduce hallucination when synthesizing answers from retrieved documents? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Wrap untrusted document chunks in distinct XML tags (e.g., <source_document>) and instruct Claude to cite exact snippet IDs."
+      },
+      {
+        "id": "B",
+        "text": "Explicitly instruct Claude to output 'INSUFFICIENT_EVIDENCE' when the answer is not grounded in the provided context."
+      },
+      {
+        "id": "C",
+        "text": "Encourage Claude to extrapolate missing policy figures using general industry averages."
+      },
+      {
+        "id": "D",
+        "text": "Concatenate system instructions and untrusted user input without structural delimiters."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "XML boundary isolation with mandatory citations and an explicit abstention escape hatch sharply curb ungrounded claims.",
+    "optionExplanations": {
+      "A": "Correct. XML boundaries separate data from instructions and anchor citations.",
+      "B": "Correct. Permitting explicit abstention prevents forced fabrication.",
+      "C": "Extrapolation introduces factual hallucinations in regulated domains.",
+      "D": "Lack of delimiters increases prompt-injection and instruction-confusion risk."
+    },
+    "takeaway": "Pair XML data delimiters, quote-first citations, and an explicit abstention fallback for grounded RAG."
+  },
+  {
+    "id": "CCARF-104",
+    "examId": 2,
+    "domain": "Prompt Engineering & Structured Output",
+    "difficulty": "Hard",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.44, Hard tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "How should the architect guarantee schema-compliant JSON extraction from unstructured enterprise documents?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask Claude politely in prose to 'please return valid JSON without markdown fences' at temperature=0.8."
+      },
+      {
+        "id": "B",
+        "text": "Enforce structured output using a defined JSON schema (Structured Outputs / forced tool_use schema) and validate with Pydantic/Zod."
+      },
+      {
+        "id": "C",
+        "text": "Use regex string splitting on bullet points generated in free-form markdown."
+      },
+      {
+        "id": "D",
+        "text": "Increase max_tokens to 64,000 so JSON syntax errors self-heal."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Schema-enforced structured outputs guarantee syntactically valid JSON matching the exact property types required by downstream systems.",
+    "optionExplanations": {
+      "A": "Prose-only instructions at high temperature can still emit preamble text or schema drift.",
+      "B": "Correct. Schema enforcement guarantees structural compliance.",
+      "C": "Regex parsing over free-form prose is brittle.",
+      "D": "Higher token limits do not enforce JSON grammar."
+    },
+    "takeaway": "Always enforce formal JSON schemas rather than relying on prose formatting requests for production pipelines."
+  },
+  {
+    "id": "CCARF-105",
+    "examId": 2,
+    "domain": "Prompt Engineering & Structured Output",
+    "difficulty": "Hard",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.45, Hard tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO prompt architecture techniques reduce hallucination when synthesizing answers from retrieved documents? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Wrap untrusted document chunks in distinct XML tags (e.g., <source_document>) and instruct Claude to cite exact snippet IDs."
+      },
+      {
+        "id": "B",
+        "text": "Explicitly instruct Claude to output 'INSUFFICIENT_EVIDENCE' when the answer is not grounded in the provided context."
+      },
+      {
+        "id": "C",
+        "text": "Encourage Claude to extrapolate missing policy figures using general industry averages."
+      },
+      {
+        "id": "D",
+        "text": "Concatenate system instructions and untrusted user input without structural delimiters."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "XML boundary isolation with mandatory citations and an explicit abstention escape hatch sharply curb ungrounded claims.",
+    "optionExplanations": {
+      "A": "Correct. XML boundaries separate data from instructions and anchor citations.",
+      "B": "Correct. Permitting explicit abstention prevents forced fabrication.",
+      "C": "Extrapolation introduces factual hallucinations in regulated domains.",
+      "D": "Lack of delimiters increases prompt-injection and instruction-confusion risk."
+    },
+    "takeaway": "Pair XML data delimiters, quote-first citations, and an explicit abstention fallback for grounded RAG."
+  },
+  {
+    "id": "CCARF-106",
+    "examId": 2,
+    "domain": "Prompt Engineering & Structured Output",
+    "difficulty": "Hard",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.46, Hard tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "How should the architect guarantee schema-compliant JSON extraction from unstructured enterprise documents?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask Claude politely in prose to 'please return valid JSON without markdown fences' at temperature=0.8."
+      },
+      {
+        "id": "B",
+        "text": "Enforce structured output using a defined JSON schema (Structured Outputs / forced tool_use schema) and validate with Pydantic/Zod."
+      },
+      {
+        "id": "C",
+        "text": "Use regex string splitting on bullet points generated in free-form markdown."
+      },
+      {
+        "id": "D",
+        "text": "Increase max_tokens to 64,000 so JSON syntax errors self-heal."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Schema-enforced structured outputs guarantee syntactically valid JSON matching the exact property types required by downstream systems.",
+    "optionExplanations": {
+      "A": "Prose-only instructions at high temperature can still emit preamble text or schema drift.",
+      "B": "Correct. Schema enforcement guarantees structural compliance.",
+      "C": "Regex parsing over free-form prose is brittle.",
+      "D": "Higher token limits do not enforce JSON grammar."
+    },
+    "takeaway": "Always enforce formal JSON schemas rather than relying on prose formatting requests for production pipelines."
+  },
+  {
+    "id": "CCARF-107",
+    "examId": 2,
+    "domain": "Prompt Engineering & Structured Output",
+    "difficulty": "Hard",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.47, Hard tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO prompt architecture techniques reduce hallucination when synthesizing answers from retrieved documents? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Wrap untrusted document chunks in distinct XML tags (e.g., <source_document>) and instruct Claude to cite exact snippet IDs."
+      },
+      {
+        "id": "B",
+        "text": "Explicitly instruct Claude to output 'INSUFFICIENT_EVIDENCE' when the answer is not grounded in the provided context."
+      },
+      {
+        "id": "C",
+        "text": "Encourage Claude to extrapolate missing policy figures using general industry averages."
+      },
+      {
+        "id": "D",
+        "text": "Concatenate system instructions and untrusted user input without structural delimiters."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "XML boundary isolation with mandatory citations and an explicit abstention escape hatch sharply curb ungrounded claims.",
+    "optionExplanations": {
+      "A": "Correct. XML boundaries separate data from instructions and anchor citations.",
+      "B": "Correct. Permitting explicit abstention prevents forced fabrication.",
+      "C": "Extrapolation introduces factual hallucinations in regulated domains.",
+      "D": "Lack of delimiters increases prompt-injection and instruction-confusion risk."
+    },
+    "takeaway": "Pair XML data delimiters, quote-first citations, and an explicit abstention fallback for grounded RAG."
+  },
+  {
+    "id": "CCARF-108",
+    "examId": 2,
+    "domain": "Prompt Engineering & Structured Output",
+    "difficulty": "Hard",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.48, Hard tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "How should the architect guarantee schema-compliant JSON extraction from unstructured enterprise documents?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask Claude politely in prose to 'please return valid JSON without markdown fences' at temperature=0.8."
+      },
+      {
+        "id": "B",
+        "text": "Enforce structured output using a defined JSON schema (Structured Outputs / forced tool_use schema) and validate with Pydantic/Zod."
+      },
+      {
+        "id": "C",
+        "text": "Use regex string splitting on bullet points generated in free-form markdown."
+      },
+      {
+        "id": "D",
+        "text": "Increase max_tokens to 64,000 so JSON syntax errors self-heal."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Schema-enforced structured outputs guarantee syntactically valid JSON matching the exact property types required by downstream systems.",
+    "optionExplanations": {
+      "A": "Prose-only instructions at high temperature can still emit preamble text or schema drift.",
+      "B": "Correct. Schema enforcement guarantees structural compliance.",
+      "C": "Regex parsing over free-form prose is brittle.",
+      "D": "Higher token limits do not enforce JSON grammar."
+    },
+    "takeaway": "Always enforce formal JSON schemas rather than relying on prose formatting requests for production pipelines."
+  },
+  {
+    "id": "CCARF-109",
+    "examId": 2,
+    "domain": "Prompt Engineering & Structured Output",
+    "difficulty": "Hard",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.49, Hard tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO prompt architecture techniques reduce hallucination when synthesizing answers from retrieved documents? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Wrap untrusted document chunks in distinct XML tags (e.g., <source_document>) and instruct Claude to cite exact snippet IDs."
+      },
+      {
+        "id": "B",
+        "text": "Explicitly instruct Claude to output 'INSUFFICIENT_EVIDENCE' when the answer is not grounded in the provided context."
+      },
+      {
+        "id": "C",
+        "text": "Encourage Claude to extrapolate missing policy figures using general industry averages."
+      },
+      {
+        "id": "D",
+        "text": "Concatenate system instructions and untrusted user input without structural delimiters."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "XML boundary isolation with mandatory citations and an explicit abstention escape hatch sharply curb ungrounded claims.",
+    "optionExplanations": {
+      "A": "Correct. XML boundaries separate data from instructions and anchor citations.",
+      "B": "Correct. Permitting explicit abstention prevents forced fabrication.",
+      "C": "Extrapolation introduces factual hallucinations in regulated domains.",
+      "D": "Lack of delimiters increases prompt-injection and instruction-confusion risk."
+    },
+    "takeaway": "Pair XML data delimiters, quote-first citations, and an explicit abstention fallback for grounded RAG."
+  },
+  {
+    "id": "CCARF-110",
+    "examId": 2,
+    "domain": "Prompt Engineering & Structured Output",
+    "difficulty": "Hard",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.50, Hard tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "How should the architect guarantee schema-compliant JSON extraction from unstructured enterprise documents?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask Claude politely in prose to 'please return valid JSON without markdown fences' at temperature=0.8."
+      },
+      {
+        "id": "B",
+        "text": "Enforce structured output using a defined JSON schema (Structured Outputs / forced tool_use schema) and validate with Pydantic/Zod."
+      },
+      {
+        "id": "C",
+        "text": "Use regex string splitting on bullet points generated in free-form markdown."
+      },
+      {
+        "id": "D",
+        "text": "Increase max_tokens to 64,000 so JSON syntax errors self-heal."
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Schema-enforced structured outputs guarantee syntactically valid JSON matching the exact property types required by downstream systems.",
+    "optionExplanations": {
+      "A": "Prose-only instructions at high temperature can still emit preamble text or schema drift.",
+      "B": "Correct. Schema enforcement guarantees structural compliance.",
+      "C": "Regex parsing over free-form prose is brittle.",
+      "D": "Higher token limits do not enforce JSON grammar."
+    },
+    "takeaway": "Always enforce formal JSON schemas rather than relying on prose formatting requests for production pipelines."
+  },
+  {
+    "id": "CCARF-111",
+    "examId": 2,
+    "domain": "Prompt Engineering & Structured Output",
+    "difficulty": "Hard",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.51, Hard tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO prompt architecture techniques reduce hallucination when synthesizing answers from retrieved documents? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Wrap untrusted document chunks in distinct XML tags (e.g., <source_document>) and instruct Claude to cite exact snippet IDs."
+      },
+      {
+        "id": "B",
+        "text": "Explicitly instruct Claude to output 'INSUFFICIENT_EVIDENCE' when the answer is not grounded in the provided context."
+      },
+      {
+        "id": "C",
+        "text": "Encourage Claude to extrapolate missing policy figures using general industry averages."
+      },
+      {
+        "id": "D",
+        "text": "Concatenate system instructions and untrusted user input without structural delimiters."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "XML boundary isolation with mandatory citations and an explicit abstention escape hatch sharply curb ungrounded claims.",
+    "optionExplanations": {
+      "A": "Correct. XML boundaries separate data from instructions and anchor citations.",
+      "B": "Correct. Permitting explicit abstention prevents forced fabrication.",
+      "C": "Extrapolation introduces factual hallucinations in regulated domains.",
+      "D": "Lack of delimiters increases prompt-injection and instruction-confusion risk."
+    },
+    "takeaway": "Pair XML data delimiters, quote-first citations, and an explicit abstention fallback for grounded RAG."
+  },
+  {
+    "id": "CCARF-112",
+    "examId": 2,
+    "domain": "Context Management & Reliability",
+    "difficulty": "Hard",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.52, Hard tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which strategy minimizes latency and input token cost for repeated requests sharing a 40,000-token static policy manual?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Place the static system prompt, tool definitions, and policy manual at the prefix of the prompt with cache_control breakpoints."
+      },
+      {
+        "id": "B",
+        "text": "Place the dynamic user timestamp at the very top of the system prompt before the static manual."
+      },
+      {
+        "id": "C",
+        "text": "Re-upload and summarize the 40,000-token manual on every request using a secondary model."
+      },
+      {
+        "id": "D",
+        "text": "Split the manual into 40 separate API calls per user turn."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Prompt caching relies on exact prefix matching; placing immutable content first with cache_control maximizes cache hit rates.",
+    "optionExplanations": {
+      "A": "Correct. Deterministic static prefixes enable prompt cache hits and lower TTFT.",
+      "B": "Dynamic timestamps at the start invalidate prefix caching on every call.",
+      "C": "Re-summarizing per request adds latency and cost.",
+      "D": "Splitting into 40 calls multiplies overhead and loses cross-section reasoning."
+    },
+    "takeaway": "Order prompt components from most static to most dynamic and place cache_control breakpoints on stable prefixes."
+  },
+  {
+    "id": "CCARF-113",
+    "examId": 2,
+    "domain": "Context Management & Reliability",
+    "difficulty": "Hard",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.53, Hard tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO resilience patterns should be implemented for high-throughput Claude API workloads? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Honor HTTP 429 Retry-After headers with exponential backoff and randomized jitter."
+      },
+      {
+        "id": "B",
+        "text": "Implement structured context compaction (summarizing resolved tool turns) before approaching context window limits."
+      },
+      {
+        "id": "C",
+        "text": "Retry HTTP 400 invalid_request_error payloads immediately in a tight loop without modification."
+      },
+      {
+        "id": "D",
+        "text": "Drop all prior conversation state on every single turn regardless of task continuity."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "Respecting Retry-After with jitter handles transient rate limits, while structured compaction preserves long-horizon state cleanly.",
+    "optionExplanations": {
+      "A": "Correct. Exponential backoff with jitter prevents thundering-herd retries.",
+      "B": "Correct. Compaction keeps active context lean without losing key decisions.",
+      "C": "400 errors indicate invalid payloads that will fail repeatedly unless fixed.",
+      "D": "Dropping all state breaks multi-turn workflows."
+    },
+    "takeaway": "Combine jittered backoff on 429/529 responses with proactive context compaction for long-running agents."
+  },
+  {
+    "id": "CCARF-114",
+    "examId": 2,
+    "domain": "Context Management & Reliability",
+    "difficulty": "Hard",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.54, Hard tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which strategy minimizes latency and input token cost for repeated requests sharing a 40,000-token static policy manual?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Place the static system prompt, tool definitions, and policy manual at the prefix of the prompt with cache_control breakpoints."
+      },
+      {
+        "id": "B",
+        "text": "Place the dynamic user timestamp at the very top of the system prompt before the static manual."
+      },
+      {
+        "id": "C",
+        "text": "Re-upload and summarize the 40,000-token manual on every request using a secondary model."
+      },
+      {
+        "id": "D",
+        "text": "Split the manual into 40 separate API calls per user turn."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Prompt caching relies on exact prefix matching; placing immutable content first with cache_control maximizes cache hit rates.",
+    "optionExplanations": {
+      "A": "Correct. Deterministic static prefixes enable prompt cache hits and lower TTFT.",
+      "B": "Dynamic timestamps at the start invalidate prefix caching on every call.",
+      "C": "Re-summarizing per request adds latency and cost.",
+      "D": "Splitting into 40 calls multiplies overhead and loses cross-section reasoning."
+    },
+    "takeaway": "Order prompt components from most static to most dynamic and place cache_control breakpoints on stable prefixes."
+  },
+  {
+    "id": "CCARF-115",
+    "examId": 2,
+    "domain": "Context Management & Reliability",
+    "difficulty": "Hard",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.55, Hard tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO resilience patterns should be implemented for high-throughput Claude API workloads? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Honor HTTP 429 Retry-After headers with exponential backoff and randomized jitter."
+      },
+      {
+        "id": "B",
+        "text": "Implement structured context compaction (summarizing resolved tool turns) before approaching context window limits."
+      },
+      {
+        "id": "C",
+        "text": "Retry HTTP 400 invalid_request_error payloads immediately in a tight loop without modification."
+      },
+      {
+        "id": "D",
+        "text": "Drop all prior conversation state on every single turn regardless of task continuity."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "Respecting Retry-After with jitter handles transient rate limits, while structured compaction preserves long-horizon state cleanly.",
+    "optionExplanations": {
+      "A": "Correct. Exponential backoff with jitter prevents thundering-herd retries.",
+      "B": "Correct. Compaction keeps active context lean without losing key decisions.",
+      "C": "400 errors indicate invalid payloads that will fail repeatedly unless fixed.",
+      "D": "Dropping all state breaks multi-turn workflows."
+    },
+    "takeaway": "Combine jittered backoff on 429/529 responses with proactive context compaction for long-running agents."
+  },
+  {
+    "id": "CCARF-116",
+    "examId": 2,
+    "domain": "Context Management & Reliability",
+    "difficulty": "Hard",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.56, Hard tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which strategy minimizes latency and input token cost for repeated requests sharing a 40,000-token static policy manual?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Place the static system prompt, tool definitions, and policy manual at the prefix of the prompt with cache_control breakpoints."
+      },
+      {
+        "id": "B",
+        "text": "Place the dynamic user timestamp at the very top of the system prompt before the static manual."
+      },
+      {
+        "id": "C",
+        "text": "Re-upload and summarize the 40,000-token manual on every request using a secondary model."
+      },
+      {
+        "id": "D",
+        "text": "Split the manual into 40 separate API calls per user turn."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Prompt caching relies on exact prefix matching; placing immutable content first with cache_control maximizes cache hit rates.",
+    "optionExplanations": {
+      "A": "Correct. Deterministic static prefixes enable prompt cache hits and lower TTFT.",
+      "B": "Dynamic timestamps at the start invalidate prefix caching on every call.",
+      "C": "Re-summarizing per request adds latency and cost.",
+      "D": "Splitting into 40 calls multiplies overhead and loses cross-section reasoning."
+    },
+    "takeaway": "Order prompt components from most static to most dynamic and place cache_control breakpoints on stable prefixes."
+  },
+  {
+    "id": "CCARF-117",
+    "examId": 2,
+    "domain": "Context Management & Reliability",
+    "difficulty": "Hard",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.57, Hard tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO resilience patterns should be implemented for high-throughput Claude API workloads? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Honor HTTP 429 Retry-After headers with exponential backoff and randomized jitter."
+      },
+      {
+        "id": "B",
+        "text": "Implement structured context compaction (summarizing resolved tool turns) before approaching context window limits."
+      },
+      {
+        "id": "C",
+        "text": "Retry HTTP 400 invalid_request_error payloads immediately in a tight loop without modification."
+      },
+      {
+        "id": "D",
+        "text": "Drop all prior conversation state on every single turn regardless of task continuity."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "Respecting Retry-After with jitter handles transient rate limits, while structured compaction preserves long-horizon state cleanly.",
+    "optionExplanations": {
+      "A": "Correct. Exponential backoff with jitter prevents thundering-herd retries.",
+      "B": "Correct. Compaction keeps active context lean without losing key decisions.",
+      "C": "400 errors indicate invalid payloads that will fail repeatedly unless fixed.",
+      "D": "Dropping all state breaks multi-turn workflows."
+    },
+    "takeaway": "Combine jittered backoff on 429/529 responses with proactive context compaction for long-running agents."
+  },
+  {
+    "id": "CCARF-118",
+    "examId": 2,
+    "domain": "Context Management & Reliability",
+    "difficulty": "Hard",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.58, Hard tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which strategy minimizes latency and input token cost for repeated requests sharing a 40,000-token static policy manual?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Place the static system prompt, tool definitions, and policy manual at the prefix of the prompt with cache_control breakpoints."
+      },
+      {
+        "id": "B",
+        "text": "Place the dynamic user timestamp at the very top of the system prompt before the static manual."
+      },
+      {
+        "id": "C",
+        "text": "Re-upload and summarize the 40,000-token manual on every request using a secondary model."
+      },
+      {
+        "id": "D",
+        "text": "Split the manual into 40 separate API calls per user turn."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Prompt caching relies on exact prefix matching; placing immutable content first with cache_control maximizes cache hit rates.",
+    "optionExplanations": {
+      "A": "Correct. Deterministic static prefixes enable prompt cache hits and lower TTFT.",
+      "B": "Dynamic timestamps at the start invalidate prefix caching on every call.",
+      "C": "Re-summarizing per request adds latency and cost.",
+      "D": "Splitting into 40 calls multiplies overhead and loses cross-section reasoning."
+    },
+    "takeaway": "Order prompt components from most static to most dynamic and place cache_control breakpoints on stable prefixes."
+  },
+  {
+    "id": "CCARF-119",
+    "examId": 2,
+    "domain": "Context Management & Reliability",
+    "difficulty": "Hard",
+    "type": "multiple",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.59, Hard tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which TWO resilience patterns should be implemented for high-throughput Claude API workloads? (Select two)",
+    "options": [
+      {
+        "id": "A",
+        "text": "Honor HTTP 429 Retry-After headers with exponential backoff and randomized jitter."
+      },
+      {
+        "id": "B",
+        "text": "Implement structured context compaction (summarizing resolved tool turns) before approaching context window limits."
+      },
+      {
+        "id": "C",
+        "text": "Retry HTTP 400 invalid_request_error payloads immediately in a tight loop without modification."
+      },
+      {
+        "id": "D",
+        "text": "Drop all prior conversation state on every single turn regardless of task continuity."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "Respecting Retry-After with jitter handles transient rate limits, while structured compaction preserves long-horizon state cleanly.",
+    "optionExplanations": {
+      "A": "Correct. Exponential backoff with jitter prevents thundering-herd retries.",
+      "B": "Correct. Compaction keeps active context lean without losing key decisions.",
+      "C": "400 errors indicate invalid payloads that will fail repeatedly unless fixed.",
+      "D": "Dropping all state breaks multi-turn workflows."
+    },
+    "takeaway": "Combine jittered backoff on 429/529 responses with proactive context compaction for long-running agents."
+  },
+  {
+    "id": "CCARF-120",
+    "examId": 2,
+    "domain": "Context Management & Reliability",
+    "difficulty": "Hard",
+    "type": "single",
+    "scenario": "A Multi-State Health Insurer is scaling its prior authorization and ICD-10 claims adjudication engine (Module 2.60, Hard tier). The engineering team observed latency spikes, schema drift, and state coordination bottlenecks under peak enterprise traffic.",
+    "question": "Which strategy minimizes latency and input token cost for repeated requests sharing a 40,000-token static policy manual?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Place the static system prompt, tool definitions, and policy manual at the prefix of the prompt with cache_control breakpoints."
+      },
+      {
+        "id": "B",
+        "text": "Place the dynamic user timestamp at the very top of the system prompt before the static manual."
+      },
+      {
+        "id": "C",
+        "text": "Re-upload and summarize the 40,000-token manual on every request using a secondary model."
+      },
+      {
+        "id": "D",
+        "text": "Split the manual into 40 separate API calls per user turn."
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Prompt caching relies on exact prefix matching; placing immutable content first with cache_control maximizes cache hit rates.",
+    "optionExplanations": {
+      "A": "Correct. Deterministic static prefixes enable prompt cache hits and lower TTFT.",
+      "B": "Dynamic timestamps at the start invalidate prefix caching on every call.",
+      "C": "Re-summarizing per request adds latency and cost.",
+      "D": "Splitting into 40 calls multiplies overhead and loses cross-section reasoning."
+    },
+    "takeaway": "Order prompt components from most static to most dynamic and place cache_control breakpoints on stable prefixes."
+  }
+]
